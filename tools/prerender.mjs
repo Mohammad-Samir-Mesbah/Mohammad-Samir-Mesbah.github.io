@@ -661,6 +661,9 @@ function articlePage(a, idx) {
   gtag('js', new Date());
   gtag('config', 'G-VKTZ52ZCX4');
 </script>
+<!-- عدّاد الزوار: GoatCounter، من غير كوكيز ولا تتبع شخصي -->
+<script data-goatcounter="https://mohamedsamirmesbah.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(a.title)} — ${esc(NAME)}</title>
@@ -902,6 +905,9 @@ function poemPage(p, i) {
   gtag('js', new Date());
   gtag('config', 'G-VKTZ52ZCX4');
 </script>
+<!-- عدّاد الزوار: GoatCounter، من غير كوكيز ولا تتبع شخصي -->
+<script data-goatcounter="https://mohamedsamirmesbah.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(p.title)} — قصيدة لـ${esc(NAME)}</title>
@@ -1146,6 +1152,9 @@ function audioPage() {
   gtag('js', new Date());
   gtag('config', 'G-VKTZ52ZCX4');
 </script>
+<!-- عدّاد الزوار: GoatCounter، من غير كوكيز ولا تتبع شخصي -->
+<script data-goatcounter="https://mohamedsamirmesbah.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(pageTitle)}</title>
