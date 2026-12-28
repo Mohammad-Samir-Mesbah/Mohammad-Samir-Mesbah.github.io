@@ -98,6 +98,57 @@ p:last-child { margin-bottom: 0; }
   border-radius: 2px;
 }
 
+/* ----------------------------------------------------------- باند القصيدة */
+.poem-band {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(2.4rem, 5.5vw, 4.2rem);
+  background: linear-gradient(180deg, #26201a, #1b1611 55%, #241d16);
+  border-block: 1px solid rgba(226, 184, 119, .22);
+  color: #f3e6c9;
+}
+.poem-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(75% 60% at 50% 0%, rgba(217,178,106,.12), transparent 70%);
+  pointer-events: none;
+}
+.poem-band-inner {
+  position: relative;
+  max-width: 44rem;
+  margin-inline: auto;
+  text-align: center;
+}
+.poem-band-text {
+  font-family: "Amiri", Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(1.18rem, 2.4vw, 1.72rem);
+  line-height: 1.95;
+  color: #f5e9cd;
+  margin: 0 0 1.5rem;
+  white-space: pre-line;
+  overflow-wrap: break-word;
+}
+.poem-band-seal { margin: 0 0 1rem; line-height: 0; }
+.poem-band-seal img {
+  width: 44px;
+  height: 44px;
+  margin-inline: auto;
+  display: block;
+}
+.poem-band-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: .95rem;
+  font-weight: 600;
+  color: #e2b877;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+}
+.poem-band-link:hover { color: #f0d3a1; }
+
 /* ---------------------------------------------------------------- header */
 .site-header {
   position: sticky;
