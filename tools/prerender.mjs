@@ -158,6 +158,54 @@ vm.runInContext(readFileSync(resolve(ROOT, "assets/articles.js"), "utf8"), artic
 const siteArticles = (articlesSandbox.window.SITE_ARTICLES || []).filter(
   (a) => a && a.title && a.slug
 );
+
+/* --------------------------------- المقالات القديمة اللي مالها نص كامل على الموقع
+   المقالات اللي عندها نص كامل هي siteArticles. باقي روابط المقالات في
+   content.js محفوظ منها العنوان والناشر والتاريخ والمقتطف بس، فبيتولد لها
+   صفحة بنفس البيانات + لينك المقال الأصلي، من غير أي نص متألف.
+   الـslug مربوط بـ«الناشر|التاريخ» عشان يفضل ثابت لو ترتيب المقالات اتغيّر. */
+const LEGACY_SLUGS = {
+  "المنصة|2022-01-04": "cesare-pavese",
+  "صحيفة الخليج|2019-10-26": "botzati-pop-art",
+  "صحيفة الخليج|2019-11-23": "nelson-algren",
+  "مجلة مصر المحروسة|2019-12-10": "salat-khasa",
+  "مدى مصر|2019-11-17": "kids-books-5-aghani",
+  "مدى مصر|2019-11-11": "kids-books-4-mickey",
+  "مدى مصر|2019-11-03": "kids-books-3-not-all-dreams",
+  "مدى مصر|2019-10-27": "kids-books-2-little-prince",
+  "مدى مصر|2019-10-13": "kids-books-1-sadeeqi-allah"
+};
+
+/* الأيام اللي لها نص كامل على الموقع: أي رابط في content.js بنفس اليوم
+   هو نفس المقال، فمش بنولّد له صفحة تانية. */
+const fullTextDays = new Set(siteArticles.map((a) => isoDay(a.date)).filter(Boolean));
+
+const legacyArticles = articles
+  .map((a) => {
+    const day = isoDay(a.date);
+    if (day && fullTextDays.has(day)) return null;
+    const slug = LEGACY_SLUGS[(a.outlet || "") + "|" + (day || "")] || (day ? "article-" + day : null);
+    if (!slug) return null;
+    return {
+      kind: "legacy",
+      slug,
+      title: a.title,
+      date: a.date || "",
+      outlet: a.outlet || "",
+      url: safeUrl(a.url),
+      excerpt: a.excerpt || "",
+      day: day || ""
+    };
+  })
+  .filter(Boolean);
+
+/* كل المقالات اللي لها صفحة على الموقع: النص الكامل الأول، وبعده القديمة،
+   مرتبة من الأحدث للأقدم. */
+const allArticles = [
+  ...siteArticles.map((a) => ({ ...a, kind: "full", day: isoDay(a.date) || "" })),
+  ...legacyArticles
+].sort((a, b) => String(b.day || "").localeCompare(String(a.day || "")));
+
 const articlesHtml = articles
   .map((a) => {
     const url = safeUrl(a.url);
@@ -337,9 +385,10 @@ function articleExcerpt(a) {
   return s.length > 155 ? s.slice(0, 155).replace(/\s+\S*$/, "") + "…" : s;
 }
 
-const articleListHtml = siteArticles
+const articleListHtml = allArticles
   .map((a) => {
-    const series = a.series ? `<span class="a-series">${esc(a.series)}</span>` : "";
+    const label = a.series || a.outlet || "";
+    const series = label ? `<span class="a-series">${esc(label)}</span>` : "";
     const date = a.date ? `<span class="a-date">${esc(a.date)}</span>` : "";
     return `        <li data-slug="${esc(a.slug)}" data-title="${esc(
       a.title
@@ -391,16 +440,63 @@ const ARTICLE_STYLE = `  .article-page{padding-block:48px 80px}
   .article-text p{margin:0 0 1.15em}
   .article-text .a-sub{font-size:1.22rem;color:var(--ink);margin:1.9em 0 .7em;line-height:1.6}
   .article-text .a-note{color:var(--muted);font-size:.92rem;margin:1.8em 0 0}
-  .article-sign{max-width:38rem;margin:34px 0 0;padding-top:18px;border-top:1px solid var(--line);font-weight:700;color:var(--ink)}`;
+  .article-sign{max-width:38rem;margin:34px 0 0;padding-top:18px;border-top:1px solid var(--line);font-weight:700;color:var(--ink)}
+  .a-lede{max-width:38rem;line-height:2.05;font-size:1.12rem;color:var(--ink-soft);margin:0 0 1.2em}
+  .a-orig{max-width:38rem;margin:26px 0 0}
+  .a-orig a{display:inline-block;padding:12px 22px;background:var(--terra);color:#fff;text-decoration:none;border-radius:var(--radius);font-weight:700}
+  .a-orig a:hover{background:var(--terra-deep)}
+  .a-nav{max-width:38rem;margin:40px 0 0;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;font-size:.98rem}
+  .a-nav a{color:var(--terra);text-decoration:none}
+  .a-nav .lbl{display:block;color:var(--muted);font-size:.8rem;margin-bottom:2px}
+  .a-more{max-width:38rem;margin:44px 0 0}
+  .a-more h2{font-size:1.1rem;margin:0 0 12px}
+  .a-more ul{list-style:none;padding:0;margin:0}
+  .a-more li{padding:10px 0;border-bottom:1px solid var(--line)}
+  .a-more a{color:var(--ink);text-decoration:none;font-weight:600}
+  .a-more a:hover{color:var(--terra)}
+  .a-more .r-date{color:var(--muted);font-size:.82rem;margin-inline-start:8px}`;
 
-function articlePage(a) {
+function articlePager(idx) {
+  const prev = allArticles[idx - 1];
+  const next = allArticles[idx + 1];
+  const newer = prev
+    ? `<a href="${esc(encodeURIComponent(prev.slug))}.html"><span class="lbl">المقال الأحدث</span>${esc(prev.title)}</a>`
+    : `<span></span>`;
+  const older = next
+    ? `<a href="${esc(encodeURIComponent(next.slug))}.html"><span class="lbl">المقال الأقدم</span>${esc(next.title)}</a>`
+    : `<span></span>`;
+  const others = allArticles.filter((x) => x.slug !== (allArticles[idx] || {}).slug);
+  const more = others.length
+    ? `<section class="a-more">
+        <h2>مقالات تانية</h2>
+        <ul>
+${others
+  .map(
+    (x) =>
+      `          <li><a href="${esc(encodeURIComponent(x.slug))}.html">${esc(x.title)}</a>${
+        x.date ? `<span class="r-date">${esc(x.date)}</span>` : ""
+      }</li>`
+  )
+  .join("\n")}
+        </ul>
+      </section>`
+    : "";
+  return `<nav class="a-nav" aria-label="تنقل بين المقالات">
+        ${older}
+        ${newer}
+      </nav>
+      ${more}`;
+}
+
+function articlePage(a, idx) {
   const day = isoDay(a.date);
   const url = SITE + "articles/" + encodeURIComponent(a.slug) + ".html";
-  const desc = articleExcerpt(a);
+  const desc = a.kind === "legacy" ? String(a.excerpt || a.title).trim() : articleExcerpt(a);
   const ld = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: a.title,
+    name: a.title,
     inLanguage: "ar",
     url: url,
     mainEntityOfPage: url,
@@ -409,12 +505,34 @@ function articlePage(a) {
   };
   if (day) ld.datePublished = day;
   if (a.series) ld.isPartOf = { "@type": "CreativeWorkSeries", name: a.series };
+  if (a.outlet) ld.publisher = { "@type": "Organization", name: a.outlet };
   if (safeUrl(a.image)) ld.image = abs(a.image);
+  const crumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "الرئيسية", item: SITE },
+      { "@type": "ListItem", position: 2, name: "اقرأ المقالات", item: SITE + "articles.html" },
+      { "@type": "ListItem", position: 3, name: a.title, item: url }
+    ]
+  };
   const ogDate = day ? `\n<meta property="article:published_time" content="${day}">` : "";
   const ogImage = safeUrl(a.image)
     ? `\n<meta property="og:image" content="${esc(abs(a.image))}">\n<meta property="og:image:alt" content="${esc(a.imageAlt || a.title)}">`
     : "";
-  const series = a.series ? `\n        <p class="a-series">${esc(a.series)}</p>` : "";
+  const series = a.series
+    ? `\n        <p class="a-series">${esc(a.series)}</p>`
+    : a.kind === "legacy" && a.outlet
+    ? `\n        <p class="a-series">${esc(a.outlet)}</p>`
+    : "";
+  /* المقالات القديمة مالها نص محفوظ: المقتطف + لينك المقال الأصلي، من غير أي نص متألف */
+  const bodyHtml =
+    a.kind === "legacy"
+      ? `<p class="a-lede">${esc(a.excerpt)}</p>
+      ${a.url ? `<p class="a-orig"><a href="${esc(a.url)}" target="_blank" rel="noopener">اقرأ المقال كامل على ${esc(a.outlet || "الموقع الأصلي")} ↗</a></p>` : ""}`
+      : `<div class="article-text">
+          ${articleBodyHtml(a.body)}
+      </div>`;
   /* صورة المقال: عرضها الطبيعي بحد أقصى (imageMax)، من غير تمديد ولا قص */
   const figMax = Number(a.imageMax) > 0 ? ` style="max-width:${Math.round(Number(a.imageMax))}px"` : "";
   const figDims =
@@ -456,6 +574,9 @@ ${ARTICLE_STYLE}
 <script type="application/ld+json">
 ${JSON.stringify(ld, null, 2)}
 </script>
+<script type="application/ld+json">
+${JSON.stringify(crumb, null, 2)}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -468,10 +589,189 @@ ${ARTICLE_HEADER}
       <h1>${esc(a.title)}</h1>${series}
       ${a.date ? `<p class="a-date">${esc(a.date)}</p>` : ""}
       ${figure}
-      <div class="article-text">
-          ${articleBodyHtml(a.body)}
-      </div>
-      <p class="article-sign">${esc(NAME)}</p>
+      ${bodyHtml}
+      ${a.kind === "legacy" ? "" : `<p class="article-sign">${esc(NAME)}</p>`}
+      ${articlePager(idx)}
+    </article>
+  </div>
+</main>
+
+${ARTICLE_FOOTER}
+
+<script>
+(function(){
+  document.getElementById('year').textContent = new Date().getFullYear();
+  var toggle = document.getElementById('navToggle');
+  var nav = document.getElementById('siteNav');
+  if (toggle && nav){
+    toggle.addEventListener('click', function(){
+      var open = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.addEventListener('click', function(ev){
+      if (ev.target.tagName === 'A'){
+        nav.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
+`;
+}
+
+/* ----------------------------------------- صفحات القصائد الثابتة */
+const poemExcerpt = (p) => {
+  const s = String(p.body || "").replace(/\s+/g, " ").trim();
+  return s.length > 155 ? s.slice(0, 155).replace(/\s+\S*$/, "") + "…" : s;
+};
+
+const poemListHtml = poems
+  .map(
+    (p) =>
+      `        <li><a href="poems/${encodeURIComponent(p.slug)}.html"><span class="p-title">${esc(
+        p.title
+      )}</span><span class="p-date">${esc(p.date || "")}</span></a></li>`
+  )
+  .join("\n");
+
+const POEM_HEADER = `  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">${esc(NAME)}</a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="القائمة">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="التنقل الرئيسي">
+        <a href="../index.html">الرئيسية</a>
+        <a href="../index.html#about">عن الكاتب</a>
+        <a href="../index.html#works">الإصدارات</a>
+        <a href="../poems.html" aria-current="page">قصائد</a>
+        <a href="../articles.html">اقرأ المقالات</a>
+        <a href="../index.html#articles">روابط المقالات</a>
+        <a href="../index.html#contact">تواصل</a>
+      </nav>
+    </div>
+  </header>`;
+
+const POEM_STYLE = `  .poem-page{padding-block:48px 80px}
+  .poem-page .back{display:inline-block;margin-bottom:22px;color:var(--terra);text-decoration:none;font-size:.95rem}
+  .poem-page h1{font-size:clamp(1.6rem,4vw,2.4rem);margin:0 0 6px;line-height:1.45}
+  .poem-page .p-date{color:var(--muted);font-size:.95rem;margin:0 0 28px}
+  .poem-text{white-space:pre-line;line-height:2.1;font-size:1.08rem;color:var(--ink-soft);max-width:38rem}
+  .poem-sign{max-width:38rem;margin:34px 0 0;padding-top:18px;border-top:1px solid var(--line);font-weight:700;color:var(--ink)}
+  .a-nav{max-width:38rem;margin:40px 0 0;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;font-size:.98rem}
+  .a-nav a{color:var(--terra);text-decoration:none}
+  .a-nav .lbl{display:block;color:var(--muted);font-size:.8rem;margin-bottom:2px}
+  .a-more{max-width:38rem;margin:44px 0 0}
+  .a-more h2{font-size:1.1rem;margin:0 0 12px}
+  .a-more ul{list-style:none;padding:0;margin:0}
+  .a-more li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+  .a-more a{color:var(--ink);text-decoration:none;font-weight:600}
+  .a-more a:hover{color:var(--terra)}
+  .a-more .r-date{color:var(--muted);font-size:.82rem}`;
+
+function poemPage(p, i) {
+  const url = SITE + "poems/" + encodeURIComponent(p.slug) + ".html";
+  const desc = poemExcerpt(p);
+  const day = isoDay(p.date);
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": ["Poem", "CreativeWork"],
+    headline: p.title,
+    name: p.title,
+    inLanguage: "ar",
+    genre: "شعر عامية",
+    url: url,
+    mainEntityOfPage: url,
+    author: { "@type": "Person", name: NAME, url: SITE },
+    copyrightHolder: { "@type": "Person", name: NAME, url: SITE },
+    text: String(p.body || "")
+  };
+  if (day) ld.datePublished = day;
+  const crumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "الرئيسية", item: SITE },
+      { "@type": "ListItem", position: 2, name: "قصائد", item: SITE + "poems.html" },
+      { "@type": "ListItem", position: 3, name: p.title, item: url }
+    ]
+  };
+  const prev = poems[i - 1];
+  const next = poems[i + 1];
+  const prevHtml = prev
+    ? `<a href="${esc(encodeURIComponent(prev.slug))}.html"><span class="lbl">القصيدة السابقة</span>${esc(prev.title)}</a>`
+    : `<span></span>`;
+  const nextHtml = next
+    ? `<a href="${esc(encodeURIComponent(next.slug))}.html"><span class="lbl">القصيدة التالية</span>${esc(next.title)}</a>`
+    : `<span></span>`;
+  const others = poems.filter((x) => x.slug !== p.slug);
+  return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VKTZ52ZCX4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VKTZ52ZCX4');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(p.title)} — قصيدة لـ${esc(NAME)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="${esc(p.title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${esc(url)}">${day ? `\n<meta property="article:published_time" content="${day}">` : ""}
+<meta name="author" content="${esc(NAME)}">
+<link rel="canonical" href="${esc(url)}">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<style>
+${POEM_STYLE}
+</style>
+<script type="application/ld+json">
+${JSON.stringify(ld, null, 2)}
+</script>
+<script type="application/ld+json">
+${JSON.stringify(crumb, null, 2)}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+${POEM_HEADER}
+
+<main id="main" class="section">
+  <div class="wrap poem-page">
+    <a class="back" href="../poems.html">→ كل القصائد</a>
+    <article>
+      <h1>${esc(p.title)}</h1>
+      ${p.date ? `<p class="p-date">${esc(p.date)}</p>` : ""}
+      <div class="poem-text">${esc(p.body)}</div>
+      <p class="poem-sign">${esc(NAME)}</p>
+      <nav class="a-nav" aria-label="تنقل بين القصائد">
+        ${nextHtml}
+        ${prevHtml}
+      </nav>
+      <section class="a-more">
+        <h2>قصائد تانية</h2>
+        <ul>
+${others
+  .map(
+    (x) =>
+      `          <li><a href="${esc(encodeURIComponent(x.slug))}.html">${esc(x.title)}</a>${
+        x.date ? `<span class="r-date">${esc(x.date)}</span>` : ""
+      }</li>`
+  )
+  .join("\n")}
+        </ul>
+      </section>
     </article>
   </div>
 </main>
@@ -509,12 +809,28 @@ let articlesHtmlFile = readFileSync(resolve(ROOT, "articles.html"), "utf8");
   if (!re.test(articlesHtmlFile)) throw new Error("علامة ناقصة في articles.html: prerender:article-list");
   articlesHtmlFile = articlesHtmlFile.replace(
     re,
-    (m, open, close) => open + (siteArticles.length ? "\n" + articleListHtml + "\n      " : "") + close
+    (m, open, close) => open + (allArticles.length ? "\n" + articleListHtml + "\n      " : "") + close
   );
   writeFileSync(resolve(ROOT, "articles.html"), articlesHtmlFile, "utf8");
   mkdirSync(resolve(ROOT, "articles"), { recursive: true });
-  siteArticles.forEach((a) => {
-    writeFileSync(resolve(ROOT, "articles", a.slug + ".html"), articlePage(a), "utf8");
+  allArticles.forEach((a, i) => {
+    writeFileSync(resolve(ROOT, "articles", a.slug + ".html"), articlePage(a, i), "utf8");
+  });
+}
+
+/* poems.html: قايمة القصائد ثابتة في HTML، وكل قصيدة ليها صفحة */
+let poemsHtmlFile = readFileSync(resolve(ROOT, "poems.html"), "utf8");
+{
+  const re = /(<!--prerender:poem-list-->)[\s\S]*?(<!--\/prerender:poem-list-->)/;
+  if (!re.test(poemsHtmlFile)) throw new Error("علامة ناقصة في poems.html: prerender:poem-list");
+  poemsHtmlFile = poemsHtmlFile.replace(
+    re,
+    (m, open, close) => open + (poems.length ? "\n" + poemListHtml + "\n      " : "") + close
+  );
+  writeFileSync(resolve(ROOT, "poems.html"), poemsHtmlFile, "utf8");
+  mkdirSync(resolve(ROOT, "poems"), { recursive: true });
+  poems.forEach((p, i) => {
+    writeFileSync(resolve(ROOT, "poems", p.slug + ".html"), poemPage(p, i), "utf8");
   });
 }
 
@@ -555,11 +871,21 @@ ${images}
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
-${siteArticles
+${allArticles
   .map(
     (a) => `  <url>
     <loc>${SITE}articles/${encodeURIComponent(a.slug)}.html</loc>
-    <lastmod>${isoDay(a.date) || today}</lastmod>
+    <lastmod>${a.kind === "full" ? isoDay(a.date) || today : today}</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>`
+  )
+  .join("\n")}
+${poems
+  .map(
+    (p) => `  <url>
+    <loc>${SITE}poems/${encodeURIComponent(p.slug)}.html</loc>
+    <lastmod>${today}</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>`
@@ -593,7 +919,7 @@ poems.forEach((p) => {
   const body = String(p.body || "").replace(/\s+/g, " ").trim();
   feedEntries.push({
     title: p.title,
-    link: SITE + "poems.html#" + encodeURIComponent(p.slug),
+    link: SITE + "poems/" + encodeURIComponent(p.slug) + ".html",
     day: isoDay(p.date),
     category: "شعر",
     description: body.length > 240 ? body.slice(0, 240).trim() + "…" : body
