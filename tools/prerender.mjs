@@ -679,7 +679,20 @@ const poemExcerpt = (p) => {
   return s.length > 155 ? s.slice(0, 155).replace(/\s+\S*$/, "") + "…" : s;
 };
 
-const poemListHtml = poems
+/* قايمة القصائد: من الأحدث للأقدم، واللي مالهوش تاريخ في الآخر */
+const poemsByDate = poems
+  .map((p, i) => ({ p, i }))
+  .sort((a, b) => {
+    const da = a.p.day || "";
+    const db = b.p.day || "";
+    if (da && db && da !== db) return db.localeCompare(da);
+    if (da && !db) return -1;
+    if (!da && db) return 1;
+    return a.i - b.i;
+  })
+  .map((x) => x.p);
+
+const poemListHtml = poemsByDate
   .map(
     (p) =>
       `        <li><a href="poems/${encodeURIComponent(p.slug)}.html"><span class="p-title">${esc(
@@ -726,7 +739,7 @@ const POEM_STYLE = `  .poem-page{padding-block:48px 80px}
 function poemPage(p, i) {
   const url = SITE + "poems/" + encodeURIComponent(p.slug) + ".html";
   const desc = poemShareDesc(p);
-  const day = isoDay(p.date);
+  const day = p.day || isoDay(p.date);
   const ld = {
     "@context": "https://schema.org",
     "@type": ["Poem", "CreativeWork"],
@@ -952,7 +965,7 @@ ${poems
   .map(
     (p) => `  <url>
     <loc>${SITE}poems/${encodeURIComponent(p.slug)}.html</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${p.day || today}</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>`
@@ -987,7 +1000,7 @@ poems.forEach((p) => {
   feedEntries.push({
     title: p.title,
     link: SITE + "poems/" + encodeURIComponent(p.slug) + ".html",
-    day: isoDay(p.date),
+    day: p.day || isoDay(p.date),
     category: "شعر",
     description: body.length > 240 ? body.slice(0, 240).trim() + "…" : body
   });
