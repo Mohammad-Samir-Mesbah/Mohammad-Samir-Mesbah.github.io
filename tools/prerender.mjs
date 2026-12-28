@@ -148,6 +148,16 @@ vm.runInContext(readFileSync(resolve(ROOT, "assets/poems.js"), "utf8"), poemsSan
   filename: "assets/poems.js"
 });
 const poems = (poemsSandbox.window.SITE_POEMS || []).filter((p) => p && p.title && p.slug);
+
+/* المقالات الكاملة المنشورة على الموقع (assets/articles.js) */
+const articlesSandbox = { window: {} };
+vm.createContext(articlesSandbox);
+vm.runInContext(readFileSync(resolve(ROOT, "assets/articles.js"), "utf8"), articlesSandbox, {
+  filename: "assets/articles.js"
+});
+const siteArticles = (articlesSandbox.window.SITE_ARTICLES || []).filter(
+  (a) => a && a.title && a.slug
+);
 const articlesHtml = articles
   .map((a) => {
     const url = safeUrl(a.url);
@@ -250,7 +260,7 @@ if (articles.length) {
   graph.push({
     "@type": "ItemList",
     "@id": SITE + "#articles",
-    name: "مقالات منشورة",
+    name: "روابط المقالات",
     numberOfItems: articles.length,
     itemListElement: articles.map((a, i) => {
       const item = {
@@ -362,6 +372,17 @@ poems.forEach((p) => {
   });
 });
 
+siteArticles.forEach((a) => {
+  const body = String(a.body || "").replace(/\s+/g, " ").trim();
+  feedEntries.push({
+    title: a.title,
+    link: SITE + "articles.html#" + encodeURIComponent(a.slug),
+    day: isoDay(a.date),
+    category: "مقالات",
+    description: body.length > 240 ? body.slice(0, 240).trim() + "…" : body
+  });
+});
+
 feedEntries.sort((a, b) => String(b.day || "").localeCompare(String(a.day || "")));
 
 const feedItemsXml = feedEntries
@@ -398,5 +419,5 @@ writeFileSync(resolve(ROOT, "sitemap.xml"), sitemap, "utf8");
 writeFileSync(resolve(ROOT, "feed.xml"), feed, "utf8");
 
 console.log(
-  `تم: ${books.length} كتاب، ${articles.length} مقال، ${poems.length} قصيدة، ${links.length} رابط، ${feedEntries.length} عنصر في feed.xml. sitemap lastmod=${today}`
+  `تم: ${books.length} كتاب، ${articles.length} رابط مقال، ${siteArticles.length} مقال على الموقع، ${poems.length} قصيدة، ${links.length} رابط، ${feedEntries.length} عنصر في feed.xml. sitemap lastmod=${today}`
 );
