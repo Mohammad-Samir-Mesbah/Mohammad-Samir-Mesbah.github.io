@@ -206,6 +206,21 @@ p:last-child { margin-bottom: 0; }
   margin-bottom: 1rem;
 }
 
+/* اللوجو جنب الاسم في الهيرو — زي ختم على صفحة كتاب */
+.hero-name-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(.9rem, 2vw, 1.6rem);
+  margin-bottom: 1rem;
+}
+.hero-name-row .hero-name { margin-bottom: 0; }
+.hero-seal {
+  width: clamp(84px, 8.5vw, 112px);
+  height: auto;
+  flex: none;
+}
+
 .hero-role {
   font-size: clamp(1.02rem, 1.6vw, 1.18rem);
   color: var(--ink-soft);
@@ -626,6 +641,10 @@ p:last-child { margin-bottom: 0; }
 }
 .form-note.is-error { color: #a32c1c; }
 
+/* ------------------------------------------------------------------ ختم */
+.seal { margin: 20px 0 0; line-height: 0; }
+.seal img { width: 44px; height: 44px; }
+
 /* --------------------------------------------------------------- footer */
 .site-footer {
   border-top: 1px solid var(--line);
@@ -640,6 +659,8 @@ p:last-child { margin-bottom: 0; }
   justify-content: space-between;
 }
 .copyright { margin: 0; font-size: .85rem; color: var(--muted); }
+.footer-brand { display: flex; align-items: center; gap: .9rem; }
+.footer-seal { width: 64px; height: 64px; flex: none; }
 .footer-links { margin: 0; display: flex; flex-wrap: wrap; gap: 1.2rem; }
 .footer-links a { font-size: .85rem; color: var(--muted); }
 .footer-links a:hover { color: var(--terra-deep); }
@@ -692,6 +713,7 @@ p:last-child { margin-bottom: 0; }
   .site-nav a::after { display: none; }
   .book { grid-template-columns: 108px minmax(0, 1fr); gap: 1.1rem; }
   .book-cover .cover-title { font-size: .95rem; }
+  .hero-seal { width: 76px; }
   .footer-inner { flex-direction: column; align-items: flex-start; }
 }
 

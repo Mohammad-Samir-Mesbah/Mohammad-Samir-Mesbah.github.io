@@ -418,7 +418,10 @@ const ARTICLE_HEADER = `  <header class="site-header" id="top">
 
 const ARTICLE_FOOTER = `  <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p class="copyright">© <span id="year">2026</span> ${esc(NAME)}. جميع الحقوق محفوظة.</p>
+      <div class="footer-brand">
+        <img class="footer-seal" src="../assets/img/logo-seal-round-400.webp" alt="ختم محمد سمير مصباح" width="64" height="64" loading="lazy" decoding="async">
+        <p class="copyright">© <span id="year">2026</span> ${esc(NAME)}. جميع الحقوق محفوظة.</p>
+      </div>
       <p class="footer-links">
         <a href="https://soundcloud.com/mohamed-samir-7/sets/mopqysjwh3vt" target="_blank" rel="noopener">ساوند كلاود</a>
         <a href="https://www.goodreads.com/mohamedsamir" target="_blank" rel="noopener">جودريدز</a>
@@ -566,6 +569,11 @@ function articlePage(a, idx) {
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${esc(url)}">${ogDate}${ogImage}
 <link rel="canonical" href="${esc(url)}">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/img/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="../assets/img/icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../assets/css/styles.css">
 <style>
@@ -591,6 +599,7 @@ ${ARTICLE_HEADER}
       ${figure}
       ${bodyHtml}
       ${a.kind === "legacy" ? "" : `<p class="article-sign">${esc(NAME)}</p>`}
+      <p class="seal"><img src="../assets/img/logo-seal-round-400.webp" alt="ختم محمد سمير مصباح" width="44" height="44" loading="lazy" decoding="async"></p>
       ${articlePager(idx)}
     </article>
   </div>
@@ -731,6 +740,11 @@ function poemPage(p, i) {
 <meta property="og:url" content="${esc(url)}">${day ? `\n<meta property="article:published_time" content="${day}">` : ""}
 <meta name="author" content="${esc(NAME)}">
 <link rel="canonical" href="${esc(url)}">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/img/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="../assets/img/icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../assets/css/styles.css">
 <style>
@@ -755,6 +769,7 @@ ${POEM_HEADER}
       ${p.date ? `<p class="p-date">${esc(p.date)}</p>` : ""}
       <div class="poem-text">${esc(p.body)}</div>
       <p class="poem-sign">${esc(NAME)}</p>
+      <p class="seal"><img src="../assets/img/logo-seal-round-400.webp" alt="ختم محمد سمير مصباح" width="44" height="44" loading="lazy" decoding="async"></p>
       <nav class="a-nav" aria-label="تنقل بين القصائد">
         ${nextHtml}
         ${prevHtml}
