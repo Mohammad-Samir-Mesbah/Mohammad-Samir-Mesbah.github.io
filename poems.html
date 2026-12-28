@@ -35,8 +35,10 @@
   .poem-list{display:grid;gap:10px;list-style:none;margin:0;padding:0}
   .poem-list a{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 20px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);text-decoration:none;color:var(--ink);transition:border-color .2s var(--ease),transform .2s var(--ease)}
   .poem-list a:hover{border-color:var(--terra-soft);transform:translateY(-1px)}
-  .poem-list .p-title{font-size:1.12rem;font-weight:700}
+  .poem-list .p-title{font-size:1.12rem;font-weight:700;min-width:0}
+  .poem-list .p-meta{display:flex;flex-direction:column;align-items:flex-end;gap:1px;flex:0 0 auto;text-align:left}
   .poem-list .p-date{font-size:.85rem;color:var(--muted)}
+  .poem-list .p-lines{font-size:.76rem;color:var(--muted);opacity:.85;line-height:1.5}
   .poem-count{color:var(--muted);font-size:.9rem;margin-bottom:14px}
   .poem-view{display:none}
   .poem-view.is-open{display:block}
@@ -75,49 +77,49 @@
       <input class="poem-search" id="poemSearch" type="search" placeholder="ابحث بعنوان القصيدة" aria-label="بحث في القصائد">
       <p class="poem-count" id="poemCount"></p>
       <ul class="poem-list" id="poemList"><!--prerender:poem-list-->
-        <li><a href="poems/asl-el-anwa3.html"><span class="p-title">أصل الأنواع</span><span class="p-date">١٦ سبتمبر ٢٠١٣</span></a></li>
-        <li><a href="poems/fel-share3.html"><span class="p-title">ف الشارع</span><span class="p-date">١٥ مايو ٢٠١٣</span></a></li>
-        <li><a href="poems/wa2e3.html"><span class="p-title">واقع</span><span class="p-date">١٠ أبريل ٢٠١٣</span></a></li>
-        <li><a href="poems/heyya-heyya.html"><span class="p-title">هيَّ هيَّ</span><span class="p-date">٣ أبريل ٢٠١٣</span></a></li>
-        <li><a href="poems/faragh.html"><span class="p-title">فــراغ</span><span class="p-date">٢٣ فبراير ٢٠١٣</span></a></li>
-        <li><a href="poems/ezaz.html"><span class="p-title">إزاز</span><span class="p-date">٤ ديسمبر ٢٠١٢</span></a></li>
-        <li><a href="poems/fatafit.html"><span class="p-title">فتافيت</span><span class="p-date">٣٠ نوفمبر ٢٠١٢</span></a></li>
-        <li><a href="poems/egaba.html"><span class="p-title">إجــابة</span><span class="p-date">٢٥ نوفمبر ٢٠١٢</span></a></li>
-        <li><a href="poems/el-dars-ebtada.html"><span class="p-title">الدرس ابتدا قيدوا الفوانيس</span><span class="p-date">١٨ نوفمبر ٢٠١٢</span></a></li>
-        <li><a href="poems/share3.html"><span class="p-title">شارع</span><span class="p-date">١٥ نوفمبر ٢٠١٢</span></a></li>
-        <li><a href="poems/wedn-otta.html"><span class="p-title">ودن قطة</span><span class="p-date">٦ نوفمبر ٢٠١٢</span></a></li>
-        <li><a href="poems/el-shok-beyegrah.html"><span class="p-title">الشوك بيجرح إيدي بس</span><span class="p-date">٦ نوفمبر ٢٠١٢</span></a></li>
-        <li><a href="poems/3an-el-ghorba.html"><span class="p-title">عن الغربة</span><span class="p-date">٢٨ أكتوبر ٢٠١٢</span></a></li>
-        <li><a href="poems/el-donia.html"><span class="p-title">الدنيا</span><span class="p-date">٢٠ أكتوبر ٢٠١٢</span></a></li>
-        <li><a href="poems/rubbama.html"><span class="p-title">رُبــــما</span><span class="p-date">١٠ أكتوبر ٢٠١٢</span></a></li>
-        <li><a href="poems/hayah-bet2af.html"><span class="p-title">حياة بتقف ع الموت</span><span class="p-date">١ أكتوبر ٢٠١٢</span></a></li>
-        <li><a href="poems/mohawalat-lel-hayah.html"><span class="p-title">محاولات للحياة</span><span class="p-date">٢٥ سبتمبر ٢٠١٢</span></a></li>
-        <li><a href="poems/setta-kilo.html"><span class="p-title">6 كيلو ف مفيش</span><span class="p-date">١٠ يوليو ٢٠١٢</span></a></li>
-        <li><a href="poems/bawa2i-hayah.html"><span class="p-title">بواقي حياة</span><span class="p-date">١ يوليو ٢٠١٢</span></a></li>
-        <li><a href="poems/akher-domou3.html"><span class="p-title">آخر دموع للكلام</span><span class="p-date">٢٠ يونيو ٢٠١٢</span></a></li>
-        <li><a href="poems/mi3ad-mota2akher.html"><span class="p-title">ميعاد متأخر للخوف</span><span class="p-date">١٤ يونيو ٢٠١٢</span></a></li>
-        <li><a href="poems/sheikhokha.html"><span class="p-title">شيخوخة</span><span class="p-date">١٣ مايو ٢٠١٢</span></a></li>
-        <li><a href="poems/ahwa-wel3ba.html"><span class="p-title">قهوة ولعبة واستاتس</span><span class="p-date">٣٠ مارس ٢٠١٢</span></a></li>
-        <li><a href="poems/wahashtini.html"><span class="p-title">وحشتيني</span><span class="p-date">١٤ مارس ٢٠١٢</span></a></li>
-        <li><a href="poems/za22a.html"><span class="p-title">زقــــــة</span><span class="p-date">٥ مارس ٢٠١٢</span></a></li>
-        <li><a href="poems/nostalgia.html"><span class="p-title">نوستالجيا</span><span class="p-date">٢٤ فبراير ٢٠١٢</span></a></li>
-        <li><a href="poems/sisyf.html"><span class="p-title">ســـيزيف</span><span class="p-date">٢٠ فبراير ٢٠١٢</span></a></li>
-        <li><a href="poems/men-asbab-el-boka.html"><span class="p-title">من أسباب البكا</span><span class="p-date">٢١ ديسمبر ٢٠١١</span></a></li>
-        <li><a href="poems/helm-ba3d-el-mout.html"><span class="p-title">حلم بعد الموت</span><span class="p-date">١ ديسمبر ٢٠١١</span></a></li>
-        <li><a href="poems/el-forsa-bettetweled.html"><span class="p-title">الفرصة بتتولد ف الضلمة</span><span class="p-date">٣٠ نوفمبر ٢٠١١</span></a></li>
-        <li><a href="poems/lessa-bentensa.html"><span class="p-title">لــسه بنتنسى</span><span class="p-date">٢٧ نوفمبر ٢٠١١</span></a></li>
-        <li><a href="poems/toub-baht.html"><span class="p-title">توب بهت</span><span class="p-date">١–٢ يونيو ٢٠١١</span></a></li>
-        <li><a href="poems/nos-hobb.html"><span class="p-title">نُص حُب</span><span class="p-date">٢ يونيو ٢٠١١</span></a></li>
-        <li><a href="poems/mahaddesh-ma3aya.html"><span class="p-title">محدش معايا</span><span class="p-date"></span></a></li>
-        <li><a href="poems/carbon.html"><span class="p-title">كربون</span><span class="p-date"></span></a></li>
-        <li><a href="poems/balalin.html"><span class="p-title">بلالين</span><span class="p-date"></span></a></li>
-        <li><a href="poems/shozozefrinia.html"><span class="p-title">شذوذفرينيا</span><span class="p-date"></span></a></li>
-        <li><a href="poems/kalam-3oyoun.html"><span class="p-title">كلام عيون</span><span class="p-date"></span></a></li>
-        <li><a href="poems/ana-allazi.html"><span class="p-title">أنا الذي</span><span class="p-date"></span></a></li>
-        <li><a href="poems/el-3adouda.html"><span class="p-title">العدودة</span><span class="p-date"></span></a></li>
-        <li><a href="poems/el-wahy.html"><span class="p-title">الوحي</span><span class="p-date"></span></a></li>
-        <li><a href="poems/bel2eisty.html"><span class="p-title">بلقيستي</span><span class="p-date"></span></a></li>
-        <li><a href="poems/3oshsha2-el-lashei2.html"><span class="p-title">عشاق اللاشيء</span><span class="p-date"></span></a></li>
+        <li><a href="poems/asl-el-anwa3.html"><span class="p-title">أصل الأنواع</span><span class="p-meta"><span class="p-date">١٦ سبتمبر ٢٠١٣</span><span class="p-lines">٦٩ سطر</span></span></a></li>
+        <li><a href="poems/fel-share3.html"><span class="p-title">ف الشارع</span><span class="p-meta"><span class="p-date">١٥ مايو ٢٠١٣</span><span class="p-lines">٥٦ سطر</span></span></a></li>
+        <li><a href="poems/wa2e3.html"><span class="p-title">واقع</span><span class="p-meta"><span class="p-date">١٠ أبريل ٢٠١٣</span><span class="p-lines">٣١ سطر</span></span></a></li>
+        <li><a href="poems/heyya-heyya.html"><span class="p-title">هيَّ هيَّ</span><span class="p-meta"><span class="p-date">٣ أبريل ٢٠١٣</span><span class="p-lines">٢٩ سطر</span></span></a></li>
+        <li><a href="poems/faragh.html"><span class="p-title">فــراغ</span><span class="p-meta"><span class="p-date">٢٣ فبراير ٢٠١٣</span><span class="p-lines">٩٥ سطر</span></span></a></li>
+        <li><a href="poems/ezaz.html"><span class="p-title">إزاز</span><span class="p-meta"><span class="p-date">٤ ديسمبر ٢٠١٢</span><span class="p-lines">٦٤ سطر</span></span></a></li>
+        <li><a href="poems/fatafit.html"><span class="p-title">فتافيت</span><span class="p-meta"><span class="p-date">٣٠ نوفمبر ٢٠١٢</span><span class="p-lines">٢٩ سطر</span></span></a></li>
+        <li><a href="poems/egaba.html"><span class="p-title">إجــابة</span><span class="p-meta"><span class="p-date">٢٥ نوفمبر ٢٠١٢</span><span class="p-lines">٥٥ سطر</span></span></a></li>
+        <li><a href="poems/el-dars-ebtada.html"><span class="p-title">الدرس ابتدا قيدوا الفوانيس</span><span class="p-meta"><span class="p-date">١٨ نوفمبر ٢٠١٢</span><span class="p-lines">٦٠ سطر</span></span></a></li>
+        <li><a href="poems/share3.html"><span class="p-title">شارع</span><span class="p-meta"><span class="p-date">١٥ نوفمبر ٢٠١٢</span><span class="p-lines">٥٤ سطر</span></span></a></li>
+        <li><a href="poems/wedn-otta.html"><span class="p-title">ودن قطة</span><span class="p-meta"><span class="p-date">٦ نوفمبر ٢٠١٢</span><span class="p-lines">٧٠ سطر</span></span></a></li>
+        <li><a href="poems/el-shok-beyegrah.html"><span class="p-title">الشوك بيجرح إيدي بس</span><span class="p-meta"><span class="p-date">٦ نوفمبر ٢٠١٢</span><span class="p-lines">٧٥ سطر</span></span></a></li>
+        <li><a href="poems/3an-el-ghorba.html"><span class="p-title">عن الغربة</span><span class="p-meta"><span class="p-date">٢٨ أكتوبر ٢٠١٢</span><span class="p-lines">٥٧ سطر</span></span></a></li>
+        <li><a href="poems/el-donia.html"><span class="p-title">الدنيا</span><span class="p-meta"><span class="p-date">٢٠ أكتوبر ٢٠١٢</span><span class="p-lines">٤٦ سطر</span></span></a></li>
+        <li><a href="poems/rubbama.html"><span class="p-title">رُبــــما</span><span class="p-meta"><span class="p-date">١٠ أكتوبر ٢٠١٢</span><span class="p-lines">٤٧ سطر</span></span></a></li>
+        <li><a href="poems/hayah-bet2af.html"><span class="p-title">حياة بتقف ع الموت</span><span class="p-meta"><span class="p-date">١ أكتوبر ٢٠١٢</span><span class="p-lines">٨١ سطر</span></span></a></li>
+        <li><a href="poems/mohawalat-lel-hayah.html"><span class="p-title">محاولات للحياة</span><span class="p-meta"><span class="p-date">٢٥ سبتمبر ٢٠١٢</span><span class="p-lines">٣٨ سطر</span></span></a></li>
+        <li><a href="poems/setta-kilo.html"><span class="p-title">6 كيلو ف مفيش</span><span class="p-meta"><span class="p-date">١٠ يوليو ٢٠١٢</span><span class="p-lines">٤٠ سطر</span></span></a></li>
+        <li><a href="poems/bawa2i-hayah.html"><span class="p-title">بواقي حياة</span><span class="p-meta"><span class="p-date">١ يوليو ٢٠١٢</span><span class="p-lines">٣٣ سطر</span></span></a></li>
+        <li><a href="poems/akher-domou3.html"><span class="p-title">آخر دموع للكلام</span><span class="p-meta"><span class="p-date">٢٠ يونيو ٢٠١٢</span><span class="p-lines">٦٦ سطر</span></span></a></li>
+        <li><a href="poems/mi3ad-mota2akher.html"><span class="p-title">ميعاد متأخر للخوف</span><span class="p-meta"><span class="p-date">١٤ يونيو ٢٠١٢</span><span class="p-lines">٤٨ سطر</span></span></a></li>
+        <li><a href="poems/sheikhokha.html"><span class="p-title">شيخوخة</span><span class="p-meta"><span class="p-date">١٣ مايو ٢٠١٢</span><span class="p-lines">٥٠ سطر</span></span></a></li>
+        <li><a href="poems/ahwa-wel3ba.html"><span class="p-title">قهوة ولعبة واستاتس</span><span class="p-meta"><span class="p-date">٣٠ مارس ٢٠١٢</span><span class="p-lines">٤١ سطر</span></span></a></li>
+        <li><a href="poems/wahashtini.html"><span class="p-title">وحشتيني</span><span class="p-meta"><span class="p-date">١٤ مارس ٢٠١٢</span><span class="p-lines">٢٥ سطر</span></span></a></li>
+        <li><a href="poems/za22a.html"><span class="p-title">زقــــــة</span><span class="p-meta"><span class="p-date">٥ مارس ٢٠١٢</span><span class="p-lines">٤٢ سطر</span></span></a></li>
+        <li><a href="poems/nostalgia.html"><span class="p-title">نوستالجيا</span><span class="p-meta"><span class="p-date">٢٤ فبراير ٢٠١٢</span><span class="p-lines">٥٤ سطر</span></span></a></li>
+        <li><a href="poems/sisyf.html"><span class="p-title">ســـيزيف</span><span class="p-meta"><span class="p-date">٢٠ فبراير ٢٠١٢</span><span class="p-lines">٨١ سطر</span></span></a></li>
+        <li><a href="poems/men-asbab-el-boka.html"><span class="p-title">من أسباب البكا</span><span class="p-meta"><span class="p-date">٢١ ديسمبر ٢٠١١</span><span class="p-lines">٥٧ سطر</span></span></a></li>
+        <li><a href="poems/helm-ba3d-el-mout.html"><span class="p-title">حلم بعد الموت</span><span class="p-meta"><span class="p-date">١ ديسمبر ٢٠١١</span><span class="p-lines">٦٦ سطر</span></span></a></li>
+        <li><a href="poems/el-forsa-bettetweled.html"><span class="p-title">الفرصة بتتولد ف الضلمة</span><span class="p-meta"><span class="p-date">٣٠ نوفمبر ٢٠١١</span><span class="p-lines">٧٩ سطر</span></span></a></li>
+        <li><a href="poems/lessa-bentensa.html"><span class="p-title">لــسه بنتنسى</span><span class="p-meta"><span class="p-date">٢٧ نوفمبر ٢٠١١</span><span class="p-lines">٤٦ سطر</span></span></a></li>
+        <li><a href="poems/toub-baht.html"><span class="p-title">توب بهت</span><span class="p-meta"><span class="p-date">١–٢ يونيو ٢٠١١</span><span class="p-lines">٣٧ سطر</span></span></a></li>
+        <li><a href="poems/nos-hobb.html"><span class="p-title">نُص حُب</span><span class="p-meta"><span class="p-date">٢ يونيو ٢٠١١</span><span class="p-lines">٤٢ سطر</span></span></a></li>
+        <li><a href="poems/mahaddesh-ma3aya.html"><span class="p-title">محدش معايا</span><span class="p-meta"><span class="p-date"></span><span class="p-lines">٢٧ سطر</span></span></a></li>
+        <li><a href="poems/carbon.html"><span class="p-title">كربون</span><span class="p-meta"><span class="p-date"></span><span class="p-lines">٦ سطر</span></span></a></li>
+        <li><a href="poems/balalin.html"><span class="p-title">بلالين</span><span class="p-meta"><span class="p-date"></span><span class="p-lines">٤٦ سطر</span></span></a></li>
+        <li><a href="poems/shozozefrinia.html"><span class="p-title">شذوذفرينيا</span><span class="p-meta"><span class="p-date"></span><span class="p-lines">١١٣ سطر</span></span></a></li>
+        <li><a href="poems/kalam-3oyoun.html"><span class="p-title">كلام عيون</span><span class="p-meta"><span class="p-date"></span><span class="p-lines">٣٤ سطر</span></span></a></li>
+        <li><a href="poems/ana-allazi.html"><span class="p-title">أنا الذي</span><span class="p-meta"><span class="p-date"></span><span class="p-lines">١٠ سطر</span></span></a></li>
+        <li><a href="poems/el-3adouda.html"><span class="p-title">العدودة</span><span class="p-meta"><span class="p-date"></span><span class="p-lines">٦ سطر</span></span></a></li>
+        <li><a href="poems/el-wahy.html"><span class="p-title">الوحي</span><span class="p-meta"><span class="p-date"></span><span class="p-lines">٢ سطر</span></span></a></li>
+        <li><a href="poems/bel2eisty.html"><span class="p-title">بلقيستي</span><span class="p-meta"><span class="p-date"></span><span class="p-lines">٢ سطر</span></span></a></li>
+        <li><a href="poems/3oshsha2-el-lashei2.html"><span class="p-title">عشاق اللاشيء</span><span class="p-meta"><span class="p-date"></span><span class="p-lines">٥ سطر</span></span></a></li>
       <!--/prerender:poem-list--></ul>
       <p class="empty" id="poemEmpty" hidden>مفيش قصيدة بالعنوان ده.</p>
     </div>
@@ -182,11 +184,17 @@
     return needle.split(' ').every(function(word){ return t.indexOf(word) !== -1; });
   }
 
+  function arDigits(s){ return String(s).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+  function linesLabel(p){
+    var n = String(p.body || '').split('\n').filter(function(l){ return l.trim(); }).length;
+    return n ? arDigits(n) + ' سطر' : '';
+  }
+
   function renderList(filter){
     var q = (filter||'').trim();
     var items = poemOrder.filter(function(p){ return matches(p.title, q); });
     list.innerHTML = items.map(function(p){
-      return '<li><a href="poems/'+esc(p.slug)+'.html"><span class="p-title">'+esc(p.title)+'</span><span class="p-date">'+esc(p.date||'')+'</span></a></li>';
+      return '<li><a href="poems/'+esc(p.slug)+'.html"><span class="p-title">'+esc(p.title)+'</span><span class="p-meta"><span class="p-date">'+esc(p.date||'')+'</span><span class="p-lines">'+linesLabel(p)+'</span></span></a></li>';
     }).join('');
     empty.hidden = items.length > 0;
     count.textContent = items.length + ' قصيدة';

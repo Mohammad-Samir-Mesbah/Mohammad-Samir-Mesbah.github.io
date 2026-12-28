@@ -455,6 +455,56 @@
     renderArticles();
     renderContact();
     initChrome();
+    initPoemPicker();
+  }
+
+  /* ------------------------------------- قصيدة عشوائية / قصيدة اليوم */
+  /* قايمة القصائد بتيجي جاهزة من prerender في <script id="poemIndex">
+     عشان الرئيسية ما تتحملش ملف القصائد كله (٨٥ كيلو). */
+  function poemIndex() {
+    var node = document.getElementById("poemIndex");
+    if (!node) return [];
+    try {
+      var list = JSON.parse(node.textContent || "[]");
+      return Array.isArray(list) ? list : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function poemHref(p) {
+    return "poems/" + encodeURIComponent(p.s) + ".html";
+  }
+
+  function initPoemPicker() {
+    var list = poemIndex();
+    if (!list.length) return;
+
+    var randomBtn = $("#randomPoemBtn");
+    if (randomBtn) {
+      randomBtn.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        var pick = list[Math.floor(Math.random() * list.length)];
+        window.location.href = poemHref(pick);
+      });
+    }
+
+    var dailyBtn = $("#dailyPoemBtn");
+    if (dailyBtn) {
+      /* نفس البذرة لكل زائر في نفس اليوم (بتوقيت القاهرة)، وبتتغير كل يوم */
+      var day = "";
+      try {
+        day = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo" }).format(new Date());
+      } catch (e) {
+        day = new Date().toISOString().slice(0, 10);
+      }
+      var seed = 0;
+      for (var i = 0; i < day.length; i++) seed = (seed * 31 + day.charCodeAt(i)) >>> 0;
+      var pick = list[seed % list.length];
+      dailyBtn.setAttribute("href", poemHref(pick));
+      dailyBtn.setAttribute("title", "قصيدة اليوم: " + pick.t);
+      dailyBtn.textContent = pick.t;
+    }
   }
 
   if (document.readyState === "loading") {

@@ -178,6 +178,15 @@ vm.runInContext(readFileSync(resolve(ROOT, "assets/poems.js"), "utf8"), poemsSan
 });
 const poems = (poemsSandbox.window.SITE_POEMS || []).filter((p) => p && p.title && p.slug);
 
+/* تسجيلات القصائد على ساوندكلاود (assets/audio.js) — مفتاحها slug القصيدة */
+const audioSandbox = { window: {} };
+vm.createContext(audioSandbox);
+vm.runInContext(readFileSync(resolve(ROOT, "assets/audio.js"), "utf8"), audioSandbox, {
+  filename: "assets/audio.js"
+});
+const audio = audioSandbox.window.SITE_AUDIO || {};
+const audioFor = (p) => (p && audio[p.slug] && audio[p.slug].url ? audio[p.slug] : null);
+
 /* المقالات الكاملة المنشورة على الموقع (assets/articles.js) */
 const articlesSandbox = { window: {} };
 vm.createContext(articlesSandbox);
@@ -383,6 +392,14 @@ fill(
   `<a id="mailLink" href="mailto:${esc(meta.email || "")}">${esc(meta.email || "")}</a>`
 );
 fill("jsonld", `<script type="application/ld+json">\n${jsonld}\n</script>`);
+
+/* فهرس القصائد للرئيسية (قصيدة عشوائية / قصيدة اليوم) — بيانات بس، من غير تحميل poems.js */
+fill(
+  "poem-index",
+  `<script type="application/json" id="poemIndex">${JSON.stringify(
+    poems.map((p) => ({ s: p.slug, t: p.title }))
+  )}</script>`
+);
 
 /* ------------------------------------- صفحات المقالات الثابتة (لكل مقال صفحة) */
 const NAME = meta.name || "محمد سمير مصباح";
@@ -692,12 +709,22 @@ const poemsByDate = poems
   })
   .map((x) => x.p);
 
+/* عدد سطور القصيدة — السطور الفاضية مش محسوبة */
+const toArabicDigits = (s) => String(s).replace(/[0-9]/g, (d) => AR_DIGITS[+d]);
+const poemLines = (p) => String(p.body || "").split("\n").filter((l) => l.trim()).length;
+const poemLinesLabel = (p) => {
+  const n = poemLines(p);
+  return n ? toArabicDigits(n) + " سطر" : "";
+};
+
 const poemListHtml = poemsByDate
   .map(
     (p) =>
       `        <li><a href="poems/${encodeURIComponent(p.slug)}.html"><span class="p-title">${esc(
         p.title
-      )}</span><span class="p-date">${esc(p.date || "")}</span></a></li>`
+      )}</span><span class="p-meta"><span class="p-date">${esc(
+        p.date || ""
+      )}</span><span class="p-lines">${poemLinesLabel(p)}</span></span></a></li>`
   )
   .join("\n");
 
@@ -734,7 +761,50 @@ const POEM_STYLE = `  .poem-page{padding-block:48px 80px}
   .a-more li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
   .a-more a{color:var(--ink);text-decoration:none;font-weight:600}
   .a-more a:hover{color:var(--terra)}
-  .a-more .r-date{color:var(--muted);font-size:.82rem}`;
+  .a-more .r-date{color:var(--muted);font-size:.82rem}
+  .poem-audio{margin:0 0 26px}
+  .poem-listen{display:inline-flex;align-items:center;gap:.5rem;padding:.58rem 1.1rem;border:1px solid var(--line-strong);border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:.92rem;font-weight:600;line-height:1.4;text-decoration:none;cursor:pointer;transition:border-color .2s var(--ease),color .2s var(--ease)}
+  .poem-listen:hover{border-color:var(--terra);color:var(--terra-deep)}
+  .poem-listen svg{flex:0 0 auto}
+  .poem-player{max-width:38rem}
+  .poem-player iframe{display:block;width:100%;height:166px;border:0;border-radius:var(--radius);background:var(--card)}
+  .poem-share{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:22px 0 0;max-width:38rem}
+  .share-btn{display:inline-flex;align-items:center;gap:.35rem;padding:.34rem .8rem;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:.8rem;font-weight:600;line-height:1.7;text-decoration:none;cursor:pointer;transition:border-color .2s var(--ease),color .2s var(--ease),background .2s var(--ease)}
+  .share-btn:hover,.share-btn:focus-visible{border-color:var(--terra-soft);color:var(--terra-deep);background:var(--card)}`;
+
+/* زر «اسمع القصيدة»: لينك عادي يفتح ساوندكلاود، والجافاسكريبت بيحوّله مشغل مدمج */
+const poemAudioHtml = (p) => {
+  const a = audioFor(p);
+  if (!a) return "";
+  const url = safeUrl(a.url);
+  if (!url) return "";
+  return `      <div class="poem-audio">
+        <a class="poem-listen" href="${esc(url)}" target="_blank" rel="noopener" data-sc="${esc(
+    url
+  )}">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 14a3 3 0 0 1 3-3v9H4zm5-1a4 4 0 0 1 4 4v3H9zm6-6a6 6 0 0 1 6 6 4 4 0 0 1-4 4h-1V7z" fill="currentColor"/></svg>
+          <span>اسمع القصيدة</span>
+        </a>
+      </div>
+`;
+};
+
+/* أزرار المشاركة: روابط مباشرة من غير أي سكربتات تتبع */
+const poemShareHtml = (p, url) => {
+  const text = `قصيدة «${p.title}» — ${NAME}`;
+  const wa = "https://wa.me/?text=" + encodeURIComponent(text + "\n" + url);
+  const tg =
+    "https://t.me/share/url?url=" +
+    encodeURIComponent(url) +
+    "&text=" +
+    encodeURIComponent(text);
+  return `      <div class="poem-share">
+        <a class="share-btn" href="${esc(wa)}" target="_blank" rel="noopener nofollow">واتساب</a>
+        <a class="share-btn" href="${esc(tg)}" target="_blank" rel="noopener nofollow">تلجرام</a>
+        <button class="share-btn" type="button" data-copy="${esc(url)}">انسخ اللينك</button>
+      </div>
+`;
+};
 
 function poemPage(p, i) {
   const url = SITE + "poems/" + encodeURIComponent(p.slug) + ".html";
@@ -832,9 +902,10 @@ ${POEM_HEADER}
     <article>
       <h1>${esc(p.title)}</h1>
       ${p.date ? `<p class="p-date">${esc(p.date)}</p>` : ""}
-      <div class="poem-text">${esc(p.body)}</div>
+${poemAudioHtml(p)}      <div class="poem-text">${esc(p.body)}</div>
       <p class="poem-sign">${esc(NAME)}</p>
       <p class="seal"><img src="../assets/img/logo-seal-round-400.webp" alt="ختم محمد سمير مصباح" width="44" height="44" loading="lazy" decoding="async"></p>
+${poemShareHtml(p, url)}
       <nav class="a-nav" aria-label="تنقل بين القصائد">
         ${nextHtml}
         ${prevHtml}
@@ -872,6 +943,61 @@ ${ARTICLE_FOOTER}
       if (ev.target.tagName === 'A'){
         nav.classList.remove('is-open');
         toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+})();
+</script>
+<script>
+(function(){
+  /* اسمع القصيدة: بنحوّل اللينك لمشغل ساوندكلاود مدمج عند الضغط بس،
+     عشان الصفحة تفضل خفيفة وما تتحمّلش سكربتات ساوندكلاود غير لما حد يسمع */
+  var listen = document.querySelector('.poem-listen');
+  if (listen){
+    listen.addEventListener('click', function(ev){
+      var track = listen.getAttribute('data-sc');
+      if (!track) return;
+      ev.preventDefault();
+      var wrap = document.createElement('div');
+      wrap.className = 'poem-player';
+      var frame = document.createElement('iframe');
+      frame.src = 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(track) +
+        '&color=%23a9502f&auto_play=true&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false';
+      frame.title = 'تسجيل صوتي للقصيدة';
+      frame.allow = 'autoplay';
+      frame.setAttribute('scrolling', 'no');
+      frame.setAttribute('frameborder', 'no');
+      wrap.appendChild(frame);
+      listen.parentNode.replaceChild(wrap, listen);
+    });
+  }
+
+  /* انسخ اللينك */
+  var copyBtn = document.querySelector('[data-copy]');
+  if (copyBtn){
+    var label = copyBtn.textContent;
+    var done = function(){
+      copyBtn.textContent = 'اتنسخ ✓';
+      setTimeout(function(){ copyBtn.textContent = label; }, 2000);
+    };
+    var fallbackCopy = function(value){
+      var t = document.createElement('textarea');
+      t.value = value;
+      t.setAttribute('readonly', '');
+      t.style.position = 'fixed';
+      t.style.top = '-1000px';
+      t.style.opacity = '0';
+      document.body.appendChild(t);
+      t.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      document.body.removeChild(t);
+    };
+    copyBtn.addEventListener('click', function(){
+      var value = copyBtn.getAttribute('data-copy') || location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(value).then(done, function(){ fallbackCopy(value); });
+      } else {
+        fallbackCopy(value);
       }
     });
   }
