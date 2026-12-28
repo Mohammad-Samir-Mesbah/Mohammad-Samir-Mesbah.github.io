@@ -7,7 +7,7 @@
    الاستخدام بعد أي تعديل في المحتوى:
        node tools/prerender.mjs
    ============================================================ */
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
@@ -307,6 +307,200 @@ fill(
 );
 fill("jsonld", `<script type="application/ld+json">\n${jsonld}\n</script>`);
 
+/* ------------------------------------- صفحات المقالات الثابتة (لكل مقال صفحة) */
+const NAME = meta.name || "محمد سمير مصباح";
+
+const articleBlocks = (body) =>
+  String(body || "")
+    .split(/\n{2,}/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+const SENTENCE_END = /[.،؛:؟!»"]/;
+
+/* نص المقال زي ما هو: كل فقرة <p>، والعناوين الفرعية القصيرة <h2>،
+   وسطر النشر «نُشر في …» بشكل ملاحظة. مفيش أي تغيير في الكلمات. */
+function articleBodyHtml(body) {
+  return articleBlocks(body)
+    .map((p) => {
+      const html = esc(p).replace(/\n/g, "<br>");
+      if (/^نُشر في/.test(p)) return `<p class="a-note">${html}</p>`;
+      if (p.length <= 45 && !SENTENCE_END.test(p)) return `<h2 class="a-sub">${html}</h2>`;
+      return `<p>${html}</p>`;
+    })
+    .join("\n          ");
+}
+
+function articleExcerpt(a) {
+  const first = articleBlocks(a.body)[0] || a.title;
+  const s = first.replace(/\s+/g, " ").trim();
+  return s.length > 155 ? s.slice(0, 155).replace(/\s+\S*$/, "") + "…" : s;
+}
+
+const articleListHtml = siteArticles
+  .map((a) => {
+    const series = a.series ? `<span class="a-series">${esc(a.series)}</span>` : "";
+    const date = a.date ? `<span class="a-date">${esc(a.date)}</span>` : "";
+    return `        <li data-slug="${esc(a.slug)}" data-title="${esc(
+      a.title
+    )}"><a href="articles/${encodeURIComponent(a.slug)}.html"><span class="a-title">${series}${esc(
+      a.title
+    )}</span>${date}</a></li>`;
+  })
+  .join("\n");
+
+const ARTICLE_HEADER = `  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">${esc(NAME)}</a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="القائمة">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="التنقل الرئيسي">
+        <a href="../index.html">الرئيسية</a>
+        <a href="../index.html#about">عن الكاتب</a>
+        <a href="../index.html#works">الإصدارات</a>
+        <a href="../poems.html">قصائد</a>
+        <a href="../articles.html" aria-current="page">اقرأ المقالات</a>
+        <a href="../index.html#articles">روابط المقالات</a>
+        <a href="../index.html#contact">تواصل</a>
+      </nav>
+    </div>
+  </header>`;
+
+const ARTICLE_FOOTER = `  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="copyright">© <span id="year">2026</span> ${esc(NAME)}. جميع الحقوق محفوظة.</p>
+      <p class="footer-links">
+        <a href="https://soundcloud.com/mohamed-samir-7/sets/mopqysjwh3vt" target="_blank" rel="noopener">ساوند كلاود</a>
+        <a href="https://www.goodreads.com/mohamedsamir" target="_blank" rel="noopener">جودريدز</a>
+        <a href="https://www.linkedin.com/in/mohamed-samir-pm/" target="_blank" rel="noopener">لينكد إن</a>
+        <a href="https://x.com/M_SamirMosbah" target="_blank" rel="noopener">إكس</a>
+        <a href="https://www.youtube.com/@mohamed3samir" target="_blank" rel="noopener">يوتيوب</a>
+      </p>
+    </div>
+  </footer>`;
+
+const ARTICLE_STYLE = `  .article-page{padding-block:48px 80px}
+  .article-page .back{display:inline-block;margin-bottom:22px;color:var(--terra);text-decoration:none;font-size:.95rem}
+  .article-page h1{font-size:clamp(1.6rem,4vw,2.4rem);margin:0 0 8px;line-height:1.45}
+  .article-page .a-series{color:var(--terra);font-size:.95rem;margin:0 0 8px}
+  .article-page .a-date{color:var(--muted);font-size:.95rem;margin:0 0 30px}
+  .article-text{max-width:38rem;line-height:2.05;font-size:1.08rem;color:var(--ink-soft)}
+  .article-text p{margin:0 0 1.15em}
+  .article-text .a-sub{font-size:1.22rem;color:var(--ink);margin:1.9em 0 .7em;line-height:1.6}
+  .article-text .a-note{color:var(--muted);font-size:.92rem;margin:1.8em 0 0}
+  .article-sign{max-width:38rem;margin:34px 0 0;padding-top:18px;border-top:1px solid var(--line);font-weight:700;color:var(--ink)}`;
+
+function articlePage(a) {
+  const day = isoDay(a.date);
+  const url = SITE + "articles/" + encodeURIComponent(a.slug) + ".html";
+  const desc = articleExcerpt(a);
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: a.title,
+    inLanguage: "ar",
+    url: url,
+    mainEntityOfPage: url,
+    author: { "@type": "Person", name: NAME, url: SITE },
+    publisher: { "@type": "Person", name: NAME, url: SITE }
+  };
+  if (day) ld.datePublished = day;
+  if (a.series) ld.isPartOf = { "@type": "CreativeWorkSeries", name: a.series };
+  const ogDate = day ? `\n<meta property="article:published_time" content="${day}">` : "";
+  const series = a.series ? `\n        <p class="a-series">${esc(a.series)}</p>` : "";
+  return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VKTZ52ZCX4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VKTZ52ZCX4');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(a.title)} — ${esc(NAME)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="${esc(a.title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${esc(url)}">${ogDate}
+<link rel="canonical" href="${esc(url)}">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<style>
+${ARTICLE_STYLE}
+</style>
+<script type="application/ld+json">
+${JSON.stringify(ld, null, 2)}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+${ARTICLE_HEADER}
+
+<main id="main" class="section">
+  <div class="wrap article-page">
+    <a class="back" href="../articles.html">→ كل المقالات</a>
+    <article>
+      <h1>${esc(a.title)}</h1>${series}
+      ${a.date ? `<p class="a-date">${esc(a.date)}</p>` : ""}
+      <div class="article-text">
+          ${articleBodyHtml(a.body)}
+      </div>
+      <p class="article-sign">${esc(NAME)}</p>
+    </article>
+  </div>
+</main>
+
+${ARTICLE_FOOTER}
+
+<script>
+(function(){
+  document.getElementById('year').textContent = new Date().getFullYear();
+  var toggle = document.getElementById('navToggle');
+  var nav = document.getElementById('siteNav');
+  if (toggle && nav){
+    toggle.addEventListener('click', function(){
+      var open = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.addEventListener('click', function(ev){
+      if (ev.target.tagName === 'A'){
+        nav.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
+`;
+}
+
+/* articles.html: قايمة المقالات ثابتة في HTML */
+let articlesHtmlFile = readFileSync(resolve(ROOT, "articles.html"), "utf8");
+{
+  const re = /(<!--prerender:article-list-->)[\s\S]*?(<!--\/prerender:article-list-->)/;
+  if (!re.test(articlesHtmlFile)) throw new Error("علامة ناقصة في articles.html: prerender:article-list");
+  articlesHtmlFile = articlesHtmlFile.replace(
+    re,
+    (m, open, close) => open + (siteArticles.length ? "\n" + articleListHtml + "\n      " : "") + close
+  );
+  writeFileSync(resolve(ROOT, "articles.html"), articlesHtmlFile, "utf8");
+  mkdirSync(resolve(ROOT, "articles"), { recursive: true });
+  siteArticles.forEach((a) => {
+    writeFileSync(resolve(ROOT, "articles", a.slug + ".html"), articlePage(a), "utf8");
+  });
+}
+
+
 /* ------------------------------------------------- sitemap.xml */
 const today = new Date().toISOString().slice(0, 10);
 const images = [
@@ -337,6 +531,22 @@ ${images}
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>${SITE}articles.html</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+${siteArticles
+  .map(
+    (a) => `  <url>
+    <loc>${SITE}articles/${encodeURIComponent(a.slug)}.html</loc>
+    <lastmod>${isoDay(a.date) || today}</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>`
+  )
+  .join("\n")}
   <url>
     <loc>${SITE}feed.xml</loc>
     <lastmod>${today}</lastmod>
@@ -376,7 +586,7 @@ siteArticles.forEach((a) => {
   const body = String(a.body || "").replace(/\s+/g, " ").trim();
   feedEntries.push({
     title: a.title,
-    link: SITE + "articles.html#" + encodeURIComponent(a.slug),
+    link: SITE + "articles/" + encodeURIComponent(a.slug) + ".html",
     day: isoDay(a.date),
     category: "مقالات",
     description: body.length > 240 ? body.slice(0, 240).trim() + "…" : body

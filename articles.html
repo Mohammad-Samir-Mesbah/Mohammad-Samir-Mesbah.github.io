@@ -13,8 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>اقرأ المقالات — محمد سمير مصباح</title>
 <meta name="description" content="مقالات محمد سمير مصباح كاملة على موقعه: نصوص كاملة بتواريخ نشرها.">
-<!-- الصفحة فاضية دلوقتي، فممنوع فهرستها لحد ما يتحط أول مقال. -->
-<meta name="robots" content="noindex, follow">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:title" content="اقرأ المقالات — محمد سمير مصباح">
@@ -24,7 +23,7 @@
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/css/styles.css">
 <style>
-  .articles-page{padding:56px 0 80px}
+  .articles-page{padding-block:56px 80px}
   .articles-page .section-head{margin-bottom:24px}
   .article-search{width:100%;max-width:420px;padding:12px 14px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--card);color:var(--ink);font:inherit;margin-bottom:22px}
   .article-search:focus{outline:2px solid var(--terra-soft);outline-offset:1px}
@@ -32,15 +31,9 @@
   .article-list a{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 20px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);text-decoration:none;color:var(--ink);transition:border-color .2s var(--ease),transform .2s var(--ease)}
   .article-list a:hover{border-color:var(--terra-soft);transform:translateY(-1px)}
   .article-list .a-title{font-size:1.12rem;font-weight:700}
+  .article-list .a-series{display:block;font-size:.8rem;color:var(--terra);margin-bottom:2px}
   .article-list .a-date{font-size:.85rem;color:var(--muted);white-space:nowrap}
   .article-count{color:var(--muted);font-size:.9rem;margin-bottom:14px}
-  .article-view{display:none}
-  .article-view.is-open{display:block}
-  .article-view .back{display:inline-block;margin-bottom:18px;color:var(--terra);text-decoration:none;font-size:.95rem}
-  .article-view h1{font-size:clamp(1.6rem,4vw,2.4rem);margin:0 0 6px;line-height:1.4}
-  .article-view .a-date{color:var(--muted);font-size:.95rem;margin-bottom:26px}
-  .article-text{white-space:pre-line;line-height:2.05;font-size:1.08rem;color:var(--ink-soft);max-width:38rem}
-  .is-hidden{display:none}
   .empty{color:var(--muted);padding:18px 0;font-size:1.05rem}
 </style>
 </head>
@@ -66,22 +59,18 @@
 
 <main id="main" class="section">
   <div class="wrap articles-page">
-    <div id="listView">
-      <header class="section-head">
-        <p class="eyebrow">كتابات</p>
-        <h2 class="section-title">اقرأ المقالات</h2>
-      </header>
-      <input class="article-search" id="articleSearch" type="search" placeholder="ابحث بعنوان المقال" aria-label="بحث في المقالات" hidden>
-      <p class="article-count" id="articleCount" hidden></p>
-      <ul class="article-list" id="articleList"></ul>
-      <p class="empty" id="articleEmpty" hidden>المقالات هنا قريبًا.</p>
-    </div>
-    <article class="article-view" id="articleView">
-      <a class="back" href="articles.html">→ كل المقالات</a>
-      <h1 id="articleTitle"></h1>
-      <p class="a-date" id="articleDate"></p>
-      <div class="article-text" id="articleBody"></div>
-    </article>
+    <header class="section-head">
+      <p class="eyebrow">كتابات</p>
+      <h2 class="section-title">اقرأ المقالات</h2>
+    </header>
+    <input class="article-search" id="articleSearch" type="search" placeholder="ابحث بعنوان المقال" aria-label="بحث في المقالات">
+    <p class="article-count" id="articleCount"></p>
+    <ul class="article-list" id="articleList"><!--prerender:article-list-->
+        <li data-slug="golden-ass" data-title="«الحمار الذهبي»: اتسعت الرؤية"><a href="articles/golden-ass.html"><span class="a-title"><span class="a-series">سلسلة «البطل حيوان»</span>«الحمار الذهبي»: اتسعت الرؤية</span><span class="a-date">9 نوفمبر 2020</span></a></li>
+        <li data-slug="jonathan-livingston" data-title="رواية «النورس جوناثان ليفنجستون».. اللانهائية وما بعدها"><a href="articles/jonathan-livingston.html"><span class="a-title">رواية «النورس جوناثان ليفنجستون».. اللانهائية وما بعدها</span><span class="a-date">4 نوفمبر 2020</span></a></li>
+        <li data-slug="animal-farm" data-title="«مزرعة الحيوان» لأورويل: لا تحلموا بعالم سعيد"><a href="articles/animal-farm.html"><span class="a-title"><span class="a-series">البطل حيوان</span>«مزرعة الحيوان» لأورويل: لا تحلموا بعالم سعيد</span><span class="a-date">2 نوفمبر 2020</span></a></li>
+      <!--/prerender:article-list--></ul>
+    <p class="empty" id="articleEmpty" hidden>المقالات هنا قريبًا.</p>
   </div>
 </main>
 
@@ -102,42 +91,22 @@
 <script>
 (function(){
   var items = (window.SITE_ARTICLES || []).filter(function(a){ return a && a.title && a.slug; });
-  var listView = document.getElementById('listView');
   var list = document.getElementById('articleList');
-  var empty = document.getElementById('articleEmpty');
-  var count = document.getElementById('articleCount');
   var search = document.getElementById('articleSearch');
-  var view = document.getElementById('articleView');
+  var count = document.getElementById('articleCount');
+  var empty = document.getElementById('articleEmpty');
+  var rows = [].slice.call(list.querySelectorAll('li'));
 
-  function esc(s){ var d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
-
-  function renderList(filter){
-    var q = (filter||'').trim();
-    var shown = items.filter(function(a){ return !q || a.title.indexOf(q) !== -1; });
-    list.innerHTML = shown.map(function(a){
-      return '<li><a href="#'+esc(a.slug)+'"><span class="a-title">'+esc(a.title)+'</span><span class="a-date">'+esc(a.date||'')+'</span></a></li>';
-    }).join('');
-    empty.hidden = shown.length > 0;
-    count.textContent = shown.length + ' مقال';
-  }
-
-  function showArticle(slug){
-    var a = items.filter(function(x){ return x.slug === slug; })[0];
-    if (!a){ listView.classList.remove('is-hidden'); view.classList.remove('is-open'); return; }
-    document.getElementById('articleTitle').textContent = a.title;
-    document.getElementById('articleDate').textContent = a.date || '';
-    document.getElementById('articleDate').hidden = !a.date;
-    document.getElementById('articleBody').textContent = a.body || '';
-    document.title = a.title + ' — محمد سمير مصباح';
-    listView.classList.add('is-hidden');
-    view.classList.add('is-open');
-    window.scrollTo(0,0);
-  }
-
-  function route(){
-    var slug = decodeURIComponent((location.hash||'').replace(/^#/,''));
-    if (slug) showArticle(slug);
-    else { view.classList.remove('is-open'); listView.classList.remove('is-hidden'); document.title='اقرأ المقالات — محمد سمير مصباح'; }
+  function apply(){
+    var q = (search.value || '').trim();
+    var shown = 0;
+    rows.forEach(function(li){
+      var ok = !q || (li.getAttribute('data-title') || '').indexOf(q) !== -1;
+      li.hidden = !ok;
+      if (ok) shown++;
+    });
+    count.textContent = shown + ' مقال';
+    empty.hidden = shown > 0;
   }
 
   document.getElementById('year').textContent = new Date().getFullYear();
@@ -157,17 +126,22 @@
     });
   }
 
-  if (items.length){
-    search.hidden = false;
-    count.hidden = false;
-    search.addEventListener('input', function(){ renderList(search.value); });
-    renderList('');
-  } else {
+  if (!items.length){
+    search.hidden = true;
+    count.hidden = true;
     empty.hidden = false;
+    return;
   }
 
-  window.addEventListener('hashchange', route);
-  if (items.length) route();
+  /* رابط قديم بصيغة articles.html#slug يتحوّل لصفحة المقال */
+  var hash = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+  if (hash){
+    var hit = rows.filter(function(li){ return li.getAttribute('data-slug') === hash; })[0];
+    if (hit){ location.replace(hit.querySelector('a').getAttribute('href')); return; }
+  }
+
+  search.addEventListener('input', apply);
+  apply();
 })();
 </script>
 </body>
