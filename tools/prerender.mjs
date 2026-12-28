@@ -385,6 +385,8 @@ const ARTICLE_STYLE = `  .article-page{padding-block:48px 80px}
   .article-page h1{font-size:clamp(1.6rem,4vw,2.4rem);margin:0 0 8px;line-height:1.45}
   .article-page .a-series{color:var(--terra);font-size:.95rem;margin:0 0 8px}
   .article-page .a-date{color:var(--muted);font-size:.95rem;margin:0 0 30px}
+  .article-figure{max-width:38rem;margin:0 0 34px}
+  .article-figure img{display:block;width:100%;max-width:100%;height:auto}
   .article-text{max-width:38rem;line-height:2.05;font-size:1.08rem;color:var(--ink-soft)}
   .article-text p{margin:0 0 1.15em}
   .article-text .a-sub{font-size:1.22rem;color:var(--ink);margin:1.9em 0 .7em;line-height:1.6}
@@ -407,8 +409,23 @@ function articlePage(a) {
   };
   if (day) ld.datePublished = day;
   if (a.series) ld.isPartOf = { "@type": "CreativeWorkSeries", name: a.series };
+  if (safeUrl(a.image)) ld.image = abs(a.image);
   const ogDate = day ? `\n<meta property="article:published_time" content="${day}">` : "";
+  const ogImage = safeUrl(a.image)
+    ? `\n<meta property="og:image" content="${esc(abs(a.image))}">\n<meta property="og:image:alt" content="${esc(a.imageAlt || a.title)}">`
+    : "";
   const series = a.series ? `\n        <p class="a-series">${esc(a.series)}</p>` : "";
+  /* صورة المقال: عرضها الطبيعي بحد أقصى (imageMax)، من غير تمديد ولا قص */
+  const figMax = Number(a.imageMax) > 0 ? ` style="max-width:${Math.round(Number(a.imageMax))}px"` : "";
+  const figDims =
+    Number(a.imageW) > 0 && Number(a.imageH) > 0
+      ? ` width="${Math.round(Number(a.imageW))}" height="${Math.round(Number(a.imageH))}"`
+      : "";
+  const figure = safeUrl(a.image)
+    ? `<figure class="article-figure"${figMax}>
+        <img src="../${esc(safeUrl(a.image))}" alt="${esc(a.imageAlt || a.title)}"${figDims} decoding="async">
+      </figure>`
+    : "";
   return `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -429,7 +446,7 @@ function articlePage(a) {
 <meta property="og:locale" content="ar_EG">
 <meta property="og:title" content="${esc(a.title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:url" content="${esc(url)}">${ogDate}
+<meta property="og:url" content="${esc(url)}">${ogDate}${ogImage}
 <link rel="canonical" href="${esc(url)}">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../assets/css/styles.css">
@@ -450,6 +467,7 @@ ${ARTICLE_HEADER}
     <article>
       <h1>${esc(a.title)}</h1>${series}
       ${a.date ? `<p class="a-date">${esc(a.date)}</p>` : ""}
+      ${figure}
       <div class="article-text">
           ${articleBodyHtml(a.body)}
       </div>
