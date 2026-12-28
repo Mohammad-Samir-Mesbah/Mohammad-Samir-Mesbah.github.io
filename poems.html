@@ -41,7 +41,7 @@
   .poem-view{display:none}
   .poem-view.is-open{display:block}
   .poem-view .back{display:inline-block;margin-bottom:18px;color:var(--terra);text-decoration:none;font-size:.95rem}
-  .poem-view h1{font-size:clamp(1.6rem,4vw,2.4rem);margin:0 0 6px}
+  .poem-view .poem-title{font-size:clamp(1.6rem,4vw,2.4rem);margin:0 0 6px}
   .poem-view .p-date{color:var(--muted);font-size:.95rem;margin-bottom:22px}
   .poem-text{white-space:pre-line;line-height:2.1;font-size:1.08rem;color:var(--ink-soft);max-width:38rem}
   .is-hidden{display:none}
@@ -70,7 +70,7 @@
     <div id="listView">
       <header class="section-head">
         <p class="eyebrow">شعر</p>
-        <h2 class="section-title">قصائد</h2>
+        <h1 class="section-title">قصائد</h1>
       </header>
       <input class="poem-search" id="poemSearch" type="search" placeholder="ابحث بعنوان القصيدة" aria-label="بحث في القصائد">
       <p class="poem-count" id="poemCount"></p>
@@ -116,7 +116,7 @@
     </div>
     <article class="poem-view" id="poemView">
       <a class="back" href="poems.html">→ كل القصائد</a>
-      <h1 id="poemTitle"></h1>
+      <h2 id="poemTitle" class="poem-title"></h2>
       <p class="p-date" id="poemDate"></p>
       <div class="poem-text" id="poemBody"></div>
     </article>
@@ -149,9 +149,27 @@
 
   function esc(s){ var d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
 
+  /* تطبيع البحث: الكشيدة والتشكيل والمد، وهمزات الألف، والياء/الألف المقصورة، والتاء المربوطة */
+  function norm(s){
+    return String(s == null ? '' : s)
+      .replace(/\u0640/g, '')                    /* ـ الكشيدة */
+      .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '') /* التشكيل والمد */
+      .replace(/[\u0622\u0623\u0625\u0671]/g, '\u0627')   /* آ أ إ ٱ ← ا */
+      .replace(/[\u0649\u0626]/g, '\u064A')               /* ى ئ ← ي */
+      .replace(/\u0629/g, '\u0647')                       /* ة ← ه */
+      .replace(/[\u200C\u200D\u200E\u200F\uFEFF]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+  function matches(title, q){
+    var t = norm(title), needle = norm(q);
+    if (!needle) return true;
+    return needle.split(' ').every(function(word){ return t.indexOf(word) !== -1; });
+  }
+
   function renderList(filter){
     var q = (filter||'').trim();
-    var items = poems.filter(function(p){ return !q || p.title.indexOf(q) !== -1; });
+    var items = poems.filter(function(p){ return matches(p.title, q); });
     list.innerHTML = items.map(function(p){
       return '<li><a href="poems/'+esc(p.slug)+'.html"><span class="p-title">'+esc(p.title)+'</span><span class="p-date">'+esc(p.date||'')+'</span></a></li>';
     }).join('');

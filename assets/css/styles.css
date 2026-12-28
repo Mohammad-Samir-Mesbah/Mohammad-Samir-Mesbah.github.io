@@ -195,7 +195,7 @@ p:last-child { margin-bottom: 0; }
 .eyebrow {
   font-size: .82rem;
   font-weight: 600;
-  color: var(--terra);
+  color: var(--terra-deep);
   margin: 0 0 1.1rem;
   letter-spacing: 0;
 }
@@ -487,6 +487,7 @@ p:last-child { margin-bottom: 0; }
   object-fit: cover;
   border-radius: 2px;
 }
+.book-cover--photo picture { display: block; height: 100%; }
 
 .poems { margin-top: clamp(2rem, 4vw, 3rem); }
 .poems-list { list-style: none; padding: 0; margin: 0; }
@@ -578,6 +579,52 @@ p:last-child { margin-bottom: 0; }
   display: inline-block;
 }
 .contact-mail a:hover { color: var(--terra-deep); }
+
+/* زر نسخ الإيميل + بديل لو مفيش برنامج بريد */
+.contact-copy { margin: -.9rem 0 1.7rem; }
+.copy-mail {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .42rem .95rem;
+  font-family: inherit;
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color .2s var(--ease), color .2s var(--ease), background .2s var(--ease);
+}
+.copy-mail:hover,
+.copy-mail.is-done {
+  border-color: var(--terra);
+  color: var(--terra-deep);
+  background: rgba(169,80,47,.05);
+}
+.copy-mail-icon { font-size: .95rem; line-height: 1; }
+.mail-fallback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem .9rem;
+  padding-top: .9rem;
+  border-top: 1px solid var(--line);
+}
+.mail-fallback-lead {
+  margin: 0;
+  flex: 1 1 100%;
+  font-size: .88rem;
+  color: var(--ink-soft);
+  line-height: 1.8;
+}
+.mail-fallback-link {
+  font-weight: 600;
+  font-size: .9rem;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+}
 
 .social {
   list-style: none;

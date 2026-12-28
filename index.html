@@ -139,7 +139,7 @@
       "url": "https://www.goodreads.com/book/show/268163627",
       "datePublished": "2027-01",
       "numberOfPages": 220,
-      "image": "https://mohammad-samir-mesbah.github.io/assets/img/hashashat-alwai-cover.jpg?v=20261227",
+      "image": "https://mohammad-samir-mesbah.github.io/assets/img/hashashat-alwai-cover.jpg",
       "sameAs": "https://www.goodreads.com/book/show/268163627"
     },
     {
@@ -484,7 +484,7 @@
         <h2 class="section-title">ما نُشر</h2>
       </header>
       <div class="works" id="worksList"><!--prerender:works-->        <article class="book">
-          <div class="book-cover book-cover--photo"><img class="cover-img" src="assets/img/cover_UNCP162FTW.png" alt="غلاف ديوان «من أسباب البكا» لمحمد سمير مصباح، الهيئة العامة لقصور الثقافة" loading="lazy" decoding="async" width="600" height="804"></div>
+          <div class="book-cover book-cover--photo"><picture><source type="image/webp" srcset="assets/img/cover_UNCP162FTW-400.webp"><img class="cover-img" src="assets/img/cover_UNCP162FTW-400.jpg" alt="غلاف ديوان «من أسباب البكا» لمحمد سمير مصباح، الهيئة العامة لقصور الثقافة" loading="lazy" decoding="async" width="400" height="534"></picture></div>
           <div class="book-body">
             <h3>من أسباب البكا</h3>
             <p class="book-meta">الهيئة العامة لقصور الثقافة · ديسمبر 2015</p>
@@ -493,7 +493,7 @@
           </div>
         </article>
         <article class="book">
-          <div class="book-cover book-cover--photo"><img class="cover-img" src="https://mohammad-samir-mesbah.github.io/assets/img/hashashat-alwai-cover.jpg?v=20261227" alt="غلاف كتاب «هشاشة الوعي… حين يذوب الإنسان في الآلة» لمحمد سمير مصباح، بخلفية زرقاء داكنة ورسم لوجه إنسان يتداخل مع شاشة مضيئة." loading="lazy" decoding="async" width="600" height="804"></div>
+          <div class="book-cover book-cover--photo"><picture><source type="image/webp" srcset="assets/img/hashashat-alwai-cover-400.webp"><img class="cover-img" src="assets/img/hashashat-alwai-cover-400.jpg" alt="غلاف كتاب «هشاشة الوعي… حين يذوب الإنسان في الآلة» لمحمد سمير مصباح، بخلفية زرقاء داكنة ورسم لوجه إنسان يتداخل مع شاشة مضيئة." loading="lazy" decoding="async" width="400" height="534"></picture></div>
           <div class="book-body">
             <h3>هشاشة الوعي… حين يذوب الإنسان في الآلة</h3>
             <p class="book-meta">قيد النشر · يناير 2027 · 220 صفحة</p>
@@ -598,6 +598,7 @@
         </header>
         <p class="contact-lead">لأي عمل كتابي أو تحريري، أو دعوة للمشاركة، أو استفسار عن مشروعات البيانات العربية.</p>
         <p class="contact-mail"><!--prerender:mail--><a id="mailLink" href="mailto:m.samirwords@gmail.com">m.samirwords@gmail.com</a><!--/prerender:mail--></p>
+        <p class="contact-copy"><button type="button" class="copy-mail" data-copy="m.samirwords@gmail.com"><span class="copy-mail-icon" aria-hidden="true">⧉</span><span class="copy-mail-label">انسخ الإيميل</span></button></p>
         <ul class="social" id="socialList"><!--prerender:social--><li><a href="https://soundcloud.com/mohamed-samir-7/sets/mopqysjwh3vt" target="_blank" rel="noopener">SoundCloud</a></li>
           <li><a href="https://www.goodreads.com/mohamedsamir" target="_blank" rel="noopener">Goodreads</a></li>
           <li><a href="https://www.linkedin.com/in/mohamed-samir-pm/" target="_blank" rel="noopener">Linkedin</a></li>
@@ -620,6 +621,11 @@
         </div>
         <button class="btn btn-primary" type="submit">إرسال</button>
         <p class="form-note" id="formNote" role="status"></p>
+        <div class="mail-fallback" id="mailFallback" hidden>
+          <p class="mail-fallback-lead">لو مافتحش برنامج البريد عندك، الرسالة جاهزة في اللينك ده، أو انسخ الإيميل وابعت من أي برنامج:</p>
+          <a class="mail-fallback-link" id="mailFallbackLink" href="mailto:m.samirwords@gmail.com">افتح الرسالة في برنامج البريد</a>
+          <button type="button" class="copy-mail" data-copy="m.samirwords@gmail.com"><span class="copy-mail-icon" aria-hidden="true">⧉</span><span class="copy-mail-label">انسخ الإيميل</span></button>
+        </div>
       </form>
     </div>
   </section>

@@ -168,6 +168,13 @@
   }
 
   /* --------------------------------------------------------- الإصدارات */
+  /* نسخة خفيفة للغلاف: WebP بعرض ٤٠٠ مع بديل JPG بنفس المقاس لو الملف موجود */
+  var COVER_SIZES = { "assets/img/cover_UNCP162FTW.png": 1, "assets/img/hashashat-alwai-cover.jpg": 1 };
+  function coverVariant(src, ext) {
+    if (!COVER_SIZES[src]) return "";
+    return src.replace(/\.[a-z0-9]+$/i, "-400" + ext);
+  }
+
   function renderWorks() {
     var list = $("#worksList");
     if (!list) return;
@@ -177,15 +184,20 @@
       var coverSrc = safeUrl(b.cover);
       var cover = coverSrc
         ? el("div", { class: "book-cover book-cover--photo" }, [
-            el("img", {
-              class: "cover-img",
-              src: coverSrc,
-              alt: b.coverAlt || ("غلاف " + b.title),
-              loading: "lazy",
-              decoding: "async",
-              width: "600",
-              height: "804"
-            })
+            el("picture", null, [
+              coverVariant(coverSrc, ".webp")
+                ? el("source", { type: "image/webp", srcset: coverVariant(coverSrc, ".webp") })
+                : null,
+              el("img", {
+                class: "cover-img",
+                src: coverVariant(coverSrc, ".jpg") || coverSrc,
+                alt: b.coverAlt || ("غلاف " + b.title),
+                loading: "lazy",
+                decoding: "async",
+                width: "400",
+                height: "534"
+              })
+            ])
           ])
         : el("div", { class: "book-cover", "aria-hidden": "true" }, [
             el("span", { class: "cover-title", text: b.title }),
@@ -301,6 +313,23 @@
 
     var form = $("#contactForm");
     var note = $("#formNote");
+
+    /* زر «انسخ» جنب الإيميل: لو مفيش برنامج بريد، ينسخ العنوان بضغطة */
+    var copyButtons = document.querySelectorAll(".copy-mail");
+    [].forEach.call(copyButtons, function (btn) {
+      if (meta.email) btn.setAttribute("data-copy", meta.email);
+      btn.addEventListener("click", function () {
+        var addr = btn.getAttribute("data-copy") || "";
+        if (!addr) return;
+        var label = btn.querySelector(".copy-mail-label") || btn;
+        if (!label.getAttribute("data-label")) label.setAttribute("data-label", label.textContent);
+        copyText(addr).then(
+          function () { flash(label, "اتنسخ ✓"); },
+          function () { flash(label, "انسخه بنفسك: " + addr, 6000); }
+        );
+      });
+    });
+
     if (form) {
       form.addEventListener("submit", function (ev) {
         ev.preventDefault();
@@ -315,12 +344,52 @@
         note.classList.remove("is-error");
         var subject = "رسالة من " + name;
         var body = message + "\n\n— " + name + "\n" + email;
-        window.location.href = "mailto:" + meta.email +
+        var href = "mailto:" + meta.email +
           "?subject=" + encodeURIComponent(subject) +
           "&body=" + encodeURIComponent(body);
-        note.textContent = "تم فتح برنامج البريد عندك بالرسالة جاهزة للإرسال.";
+
+        /* اللينك الجاهز يتحفظ قبل المحاولة، وبيظهر لو مفيش برنامج بريد */
+        var fallback = $("#mailFallback");
+        var fallbackLink = $("#mailFallbackLink");
+        if (fallbackLink) fallbackLink.href = href;
+        window.location.href = href;
+        note.textContent = "مفيش رسالة اتبعتت من الموقع نفسه. لو مافتحش برنامج البريد عندك، افتح الرسالة من اللينك تحت أو انسخ الإيميل.";
+        if (fallback) fallback.hidden = false;
       });
     }
+  }
+
+  /* نسخ نص للحافظة، مع بديل لو المتصفح رفض الـ clipboard */
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+
+  function legacyCopy(text) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        ok ? resolve() : reject(new Error("copy failed"));
+      } catch (e) { reject(e); }
+    });
+  }
+
+  function flash(label, text, ms) {
+    label.textContent = text;
+    setTimeout(function () {
+      label.textContent = label.getAttribute("data-label") || label.textContent;
+    }, ms || 2600);
   }
 
   /* ------------------------------------------------------ تفاعل الواجهة */

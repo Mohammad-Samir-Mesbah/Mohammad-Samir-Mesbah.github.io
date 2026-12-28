@@ -66,7 +66,7 @@
   <div class="wrap articles-page">
     <header class="section-head">
       <p class="eyebrow">كتابات</p>
-      <h2 class="section-title">اقرأ المقالات</h2>
+      <h1 class="section-title">اقرأ المقالات</h1>
     </header>
     <input class="article-search" id="articleSearch" type="search" placeholder="ابحث بعنوان المقال" aria-label="بحث في المقالات">
     <p class="article-count" id="articleCount"></p>
@@ -111,11 +111,29 @@
   var empty = document.getElementById('articleEmpty');
   var rows = [].slice.call(list.querySelectorAll('li'));
 
+  /* نفس تطبيع بحث القصائد: كشيدة وتشكيل ومد وهمزات وتاء مربوطة */
+  function norm(s){
+    return String(s == null ? '' : s)
+      .replace(/\u0640/g, '')
+      .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '')
+      .replace(/[\u0622\u0623\u0625\u0671]/g, '\u0627')
+      .replace(/[\u0649\u0626]/g, '\u064A')
+      .replace(/\u0629/g, '\u0647')
+      .replace(/[\u200C\u200D\u200E\u200F\uFEFF]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+  function matches(title, q){
+    var t = norm(title), needle = norm(q);
+    if (!needle) return true;
+    return needle.split(' ').every(function(word){ return t.indexOf(word) !== -1; });
+  }
+
   function apply(){
     var q = (search.value || '').trim();
     var shown = 0;
     rows.forEach(function(li){
-      var ok = !q || (li.getAttribute('data-title') || '').indexOf(q) !== -1;
+      var ok = matches(li.getAttribute('data-title') || '', q);
       li.hidden = !ok;
       if (ok) shown++;
     });

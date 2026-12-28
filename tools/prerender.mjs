@@ -7,7 +7,7 @@
    الاستخدام بعد أي تعديل في المحتوى:
        node tools/prerender.mjs
    ============================================================ */
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
@@ -41,6 +41,26 @@ function safeUrl(url) {
 }
 
 const abs = (u) => (safeUrl(u) ? new URL(safeUrl(u), SITE).href : "");
+
+/* مسار الملف على القرص من رابط داخلي أو مطلق على نفس الموقع */
+function localFile(u) {
+  const s = String(u || "").split("?")[0].split("#")[0];
+  const rel = s.startsWith(SITE) ? s.slice(SITE.length) : s.replace(/^\//, "");
+  return resolve(ROOT, rel);
+}
+
+/* نسخة أخف بنفس الاسم + لاحقة (مثلًا -400.webp) لو موجودة على القرص */
+function sizedVariant(u, suffix, ext) {
+  const s = String(u || "").split("?")[0].split("#")[0];
+  const m = /^(.*)(\.[a-z0-9]+)$/i.exec(s);
+  if (!m) return "";
+  const candidate = m[1] + suffix + ext;
+  return existsSync(localFile(candidate)) ? candidate : "";
+}
+
+/* صورة المشاركة الموحّدة: ختم الموقع على خلفية الموقع */
+const SHARE_IMAGE = SITE + "assets/img/og-share.jpg";
+const SHARE_IMAGE_ALT = "ختم محمد سمير مصباح على خلفية الموقع";
 
 const AR_MONTHS = {
   "يناير": 1, "فبراير": 2, "مارس": 3, "أبريل": 4, "ابريل": 4, "مايو": 5, "يونيو": 6,
@@ -99,10 +119,19 @@ const books = (C.books || []).filter((b) => b && b.title);
 const worksHtml = books
   .map((b) => {
     const coverSrc = safeUrl(b.cover);
+    /* نسخة WebP أخف (عرض ٤٠٠) مع صورة بديلة بنفس المقاس للمتصفحات القديمة */
+    const coverWebp = coverSrc ? sizedVariant(coverSrc, "-400", ".webp") : "";
+    const coverFallback = coverSrc ? sizedVariant(coverSrc, "-400", ".jpg") : "";
+    const coverImgSrc = coverFallback || coverSrc;
+    const coverTag = coverWebp
+      ? `<picture><source type="image/webp" srcset="${esc(coverWebp)}"><img class="cover-img" src="${esc(
+          coverImgSrc
+        )}" alt="${esc(b.coverAlt || "غلاف " + b.title)}" loading="lazy" decoding="async" width="400" height="534"></picture>`
+      : `<img class="cover-img" src="${esc(
+          coverImgSrc
+        )}" alt="${esc(b.coverAlt || "غلاف " + b.title)}" loading="lazy" decoding="async" width="400" height="534">`;
     const cover = coverSrc
-      ? `<div class="book-cover book-cover--photo"><img class="cover-img" src="${esc(
-          coverSrc
-        )}" alt="${esc(b.coverAlt || "غلاف " + b.title)}" loading="lazy" decoding="async" width="600" height="804"></div>`
+      ? `<div class="book-cover book-cover--photo">${coverTag}</div>`
       : `<div class="book-cover" aria-hidden="true"><span class="cover-title">${esc(
           b.title
         )}</span><span class="cover-pub">${esc(b.publisher || "")}</span></div>`;
@@ -510,6 +539,7 @@ function articlePage(a, idx) {
   if (a.series) ld.isPartOf = { "@type": "CreativeWorkSeries", name: a.series };
   if (a.outlet) ld.publisher = { "@type": "Organization", name: a.outlet };
   if (safeUrl(a.image)) ld.image = abs(a.image);
+  else ld.image = SHARE_IMAGE;
   const crumb = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -520,9 +550,18 @@ function articlePage(a, idx) {
     ]
   };
   const ogDate = day ? `\n<meta property="article:published_time" content="${day}">` : "";
-  const ogImage = safeUrl(a.image)
-    ? `\n<meta property="og:image" content="${esc(abs(a.image))}">\n<meta property="og:image:alt" content="${esc(a.imageAlt || a.title)}">`
-    : "";
+  /* صورة المشاركة: صورة المقال لو موجودة، وإلا الصورة الموحّدة (لازم صورة حقيقية بترجع 200) */
+  const shareImage = safeUrl(a.image) ? abs(a.image) : SHARE_IMAGE;
+  const shareAlt = safeUrl(a.image) ? a.imageAlt || a.title : SHARE_IMAGE_ALT;
+  const shareW = safeUrl(a.image) && Number(a.imageW) > 0 ? Math.round(Number(a.imageW)) : 1200;
+  const shareH = safeUrl(a.image) && Number(a.imageH) > 0 ? Math.round(Number(a.imageH)) : 630;
+  const ogImage = `\n<meta property="og:image" content="${esc(shareImage)}">\n<meta property="og:image:alt" content="${esc(
+    shareAlt
+  )}">\n<meta property="og:image:width" content="${shareW}">\n<meta property="og:image:height" content="${shareH}">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="${esc(
+    a.title
+  )} — ${esc(NAME)}">\n<meta name="twitter:description" content="${esc(
+    desc
+  )}">\n<meta name="twitter:image" content="${esc(shareImage)}">\n<meta name="twitter:image:alt" content="${esc(shareAlt)}">`;
   const series = a.series
     ? `\n        <p class="a-series">${esc(a.series)}</p>`
     : a.kind === "legacy" && a.outlet
@@ -632,6 +671,9 @@ ${ARTICLE_FOOTER}
 }
 
 /* ----------------------------------------- صفحات القصائد الثابتة */
+/* وصف نظيف لصفحة القصيدة بدل أول حروف من النص (اللي فيه _ و=) */
+const poemShareDesc = (p) => `قصيدة «${p.title}» لمحمد سمير مصباح من ديوان من أسباب البكا.`;
+
 const poemExcerpt = (p) => {
   const s = String(p.body || "").replace(/\s+/g, " ").trim();
   return s.length > 155 ? s.slice(0, 155).replace(/\s+\S*$/, "") + "…" : s;
@@ -683,7 +725,7 @@ const POEM_STYLE = `  .poem-page{padding-block:48px 80px}
 
 function poemPage(p, i) {
   const url = SITE + "poems/" + encodeURIComponent(p.slug) + ".html";
-  const desc = poemExcerpt(p);
+  const desc = poemShareDesc(p);
   const day = isoDay(p.date);
   const ld = {
     "@context": "https://schema.org",
@@ -699,6 +741,7 @@ function poemPage(p, i) {
     text: String(p.body || "")
   };
   if (day) ld.datePublished = day;
+  ld.description = desc;
   const crumb = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -737,7 +780,16 @@ function poemPage(p, i) {
 <meta property="og:locale" content="ar_EG">
 <meta property="og:title" content="${esc(p.title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:url" content="${esc(url)}">${day ? `\n<meta property="article:published_time" content="${day}">` : ""}
+<meta property="og:url" content="${esc(url)}">
+<meta property="og:image" content="${esc(SHARE_IMAGE)}">
+<meta property="og:image:alt" content="${esc(SHARE_IMAGE_ALT)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(p.title)} — قصيدة لـ${esc(NAME)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${esc(SHARE_IMAGE)}">
+<meta name="twitter:image:alt" content="${esc(SHARE_IMAGE_ALT)}">${day ? `\n<meta property="article:published_time" content="${day}">` : ""}
 <meta name="author" content="${esc(NAME)}">
 <link rel="canonical" href="${esc(url)}">
 <link rel="icon" href="../favicon.ico" sizes="any">
