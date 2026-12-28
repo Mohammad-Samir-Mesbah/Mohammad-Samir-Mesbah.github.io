@@ -124,6 +124,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://mohammad-samir-mesbah.github.io/poems/wa2e3.html</loc>
+    <lastmod>2013-04-10</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://mohammad-samir-mesbah.github.io/poems/mi3ad-mota2akher.html</loc>
     <lastmod>2012-06-14</lastmod>
     <changefreq>yearly</changefreq>
@@ -144,6 +150,12 @@
   <url>
     <loc>https://mohammad-samir-mesbah.github.io/poems/el-donia.html</loc>
     <lastmod>2012-10-20</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohammad-samir-mesbah.github.io/poems/fel-share3.html</loc>
+    <lastmod>2013-05-15</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -317,6 +329,30 @@
   </url>
   <url>
     <loc>https://mohammad-samir-mesbah.github.io/poems/ana-allazi.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohammad-samir-mesbah.github.io/poems/el-3adouda.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohammad-samir-mesbah.github.io/poems/el-wahy.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohammad-samir-mesbah.github.io/poems/bel2eisty.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohammad-samir-mesbah.github.io/poems/3oshsha2-el-lashei2.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
