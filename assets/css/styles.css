@@ -792,6 +792,122 @@ p:last-child { margin-bottom: 0; }
 
 .noscript { padding-block: 2rem; }
 
+/* ------------------------------------------------------------ قسم الصوت */
+.audio-section { scroll-margin-top: 92px; }
+.audio-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+.audio-lead {
+  color: var(--ink-soft);
+  max-width: 46ch;
+  margin: 1.1rem 0 0;
+  line-height: 1.9;
+  font-size: 1rem;
+}
+.audio-all {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  font-size: .92rem;
+  font-weight: 600;
+  color: var(--terra-deep);
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 3px;
+  white-space: nowrap;
+}
+.audio-all:hover { color: var(--ink); }
+.audio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 258px), 1fr));
+  gap: clamp(1rem, 2.2vw, 1.5rem);
+  margin-top: clamp(1.8rem, 3.5vw, 2.6rem);
+}
+.audio-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(1.1rem, 2vw, 1.4rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  justify-content: space-between;
+  min-width: 0;
+  transition: border-color .25s var(--ease), box-shadow .25s var(--ease);
+}
+.audio-card:hover { border-color: var(--terra-soft); box-shadow: var(--shadow); }
+.audio-card-kicker {
+  font-size: .74rem;
+  color: var(--muted);
+  letter-spacing: .04em;
+  margin: 0 0 .45rem;
+}
+.audio-card-title {
+  font-family: "Amiri", Georgia, serif;
+  font-size: clamp(1.22rem, 1.9vw, 1.42rem);
+  line-height: 1.5;
+  margin: 0;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+.audio-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem .9rem;
+}
+.audio-play {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .5rem 1.05rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color .2s var(--ease), color .2s var(--ease), background .2s var(--ease);
+}
+.audio-play:hover,
+.audio-play:focus-visible {
+  border-color: var(--terra);
+  color: var(--terra-deep);
+  background: rgba(169,80,47,.06);
+}
+.audio-play svg { flex: 0 0 auto; }
+.audio-read {
+  font-size: .86rem;
+  font-weight: 600;
+  color: var(--terra-deep);
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+}
+.audio-read:hover { color: var(--ink); }
+.audio-card .poem-player { width: 100%; min-width: 0; }
+.audio-page { padding-block: 56px 80px; }
+.audio-source { margin: 26px 0 0; font-size: .92rem; }
+.audio-source a { color: var(--terra-deep); font-weight: 600; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.audio-source a:hover { color: var(--ink); }
+
+.audio-card .poem-player iframe {
+  display: block;
+  width: 100%;
+  height: 166px;
+  border: 0;
+  border-radius: var(--radius);
+  /* لون الكارت نفسه، عشان لو مشغل ساوندكلاود طلع أقصر من الإطار ميبانش مستطيل فاضي */
+  background: var(--card);
+}
+
 /* ------------------------------------------------------------ responsive */
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }

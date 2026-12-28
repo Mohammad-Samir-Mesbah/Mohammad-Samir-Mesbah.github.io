@@ -461,5 +461,12 @@
       <category>شعر</category>
       <description>يا كل عشاق اللاشيئ لا شيئ بيبقي ف أي شيئ الباقي وياك هو قلبك فمتظلموش وتحب حاجه ماهيش هتبقي ف يوم معاه</description>
     </item>
+    <item>
+      <title>اسمع بصوتي — تسجيلات القصائد</title>
+      <link>https://mohammad-samir-mesbah.github.io/audio.html</link>
+      <guid isPermaLink="true">https://mohammad-samir-mesbah.github.io/audio.html</guid>
+      <category>صوت</category>
+      <description>تسجيلات شعر محمد سمير مصباح بصوته على ساوندكلاود.</description>
+    </item>
   </channel>
 </rss>

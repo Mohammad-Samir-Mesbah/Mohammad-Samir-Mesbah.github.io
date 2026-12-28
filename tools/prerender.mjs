@@ -187,6 +187,52 @@ vm.runInContext(readFileSync(resolve(ROOT, "assets/audio.js"), "utf8"), audioSan
 const audio = audioSandbox.window.SITE_AUDIO || {};
 const audioFor = (p) => (p && audio[p.slug] && audio[p.slug].url ? audio[p.slug] : null);
 
+/* تسجيلات تانية لقصائد مالهاش نص على الموقع (assets/audio.js → SITE_AUDIO_EXTRA) */
+const audioExtra = (audioSandbox.window.SITE_AUDIO_EXTRA || [])
+  .filter((a) => a && a.title && safeUrl(a.url))
+  .map((a) => ({ title: a.title, url: a.url, kicker: "تسجيل صوتي" }));
+
+/* التسجيلات اللي ليها قصيدة على الموقع، بترتيب assets/audio.js */
+const audioLinked = Object.keys(audio)
+  .map((slug) => {
+    const a = audio[slug];
+    const p = poems.filter((x) => x.slug === slug)[0];
+    if (!a || !safeUrl(a.url) || !p) return null;
+    return { title: p.title, url: a.url, slug: p.slug, kicker: "قصيدة على الموقع" };
+  })
+  .filter(Boolean);
+
+/* كارت تسجيل: زر «اسمع» لينك عادي، وassets/audio-player.js بيحوله مشغل مدمج
+   عند الضغط بس، فمفيش iframe ولا سكربت من ساوندكلاود قبل كده. */
+function audioCardHtml(item, readHref) {
+  const url = safeUrl(item.url);
+  if (!url) return "";
+  const read = readHref
+    ? `<a class="audio-read" href="${esc(readHref)}">اقرأ القصيدة <span aria-hidden="true">←</span></a>`
+    : "";
+  const play = `<a class="audio-play" href="${esc(url)}" target="_blank" rel="noopener" data-sc="${esc(
+    url
+  )}">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              <span>اسمع</span>
+            </a>`;
+  const actions = [play, read].filter(Boolean).join("\n            ");
+  return `        <article class="audio-card">
+          <div>
+            <p class="audio-card-kicker">${esc(item.kicker || "تسجيل صوتي")}</p>
+            <h3 class="audio-card-title">${esc(item.title)}</h3>
+          </div>
+          <div class="audio-card-actions">
+            ${actions}
+          </div>
+        </article>`;
+}
+
+const audioSectionHtml = audioExtra
+  .map((it) => audioCardHtml(it, ""))
+  .filter(Boolean)
+  .join("\n");
+
 /* المقالات الكاملة المنشورة على الموقع (assets/articles.js) */
 const articlesSandbox = { window: {} };
 vm.createContext(articlesSandbox);
@@ -394,12 +440,12 @@ fill(
 fill("jsonld", `<script type="application/ld+json">\n${jsonld}\n</script>`);
 
 /* فهرس القصائد للرئيسية (قصيدة عشوائية / قصيدة اليوم) — بيانات بس، من غير تحميل poems.js */
-fill(
-  "poem-index",
+fill("poem-index",
   `<script type="application/json" id="poemIndex">${JSON.stringify(
     poems.map((p) => ({ s: p.slug, t: p.title }))
   )}</script>`
 );
+fill("audio", audioSectionHtml);
 
 /* ------------------------------------- صفحات المقالات الثابتة (لكل مقال صفحة) */
 const NAME = meta.name || "محمد سمير مصباح";
@@ -455,6 +501,7 @@ const ARTICLE_HEADER = `  <header class="site-header" id="top">
         <a href="../index.html#about">عن الكاتب</a>
         <a href="../index.html#works">الإصدارات</a>
         <a href="../poems.html">قصائد</a>
+        <a href="../audio.html">اسمع بصوتي</a>
         <a href="../articles.html" aria-current="page">اقرأ المقالات</a>
         <a href="../index.html#articles">روابط المقالات</a>
         <a href="../index.html#contact">تواصل</a>
@@ -739,6 +786,7 @@ const POEM_HEADER = `  <header class="site-header" id="top">
         <a href="../index.html#about">عن الكاتب</a>
         <a href="../index.html#works">الإصدارات</a>
         <a href="../poems.html" aria-current="page">قصائد</a>
+        <a href="../audio.html">اسمع بصوتي</a>
         <a href="../articles.html">اقرأ المقالات</a>
         <a href="../index.html#articles">روابط المقالات</a>
         <a href="../index.html#contact">تواصل</a>
@@ -1041,6 +1089,167 @@ let poemsHtmlFile = readFileSync(resolve(ROOT, "poems.html"), "utf8");
 }
 
 
+/* ------------------------------------------ صفحة الصوت audio.html */
+const ROOT_FOOTER = ARTICLE_FOOTER.replace(/\.\.\/assets\//g, "assets/");
+
+function audioPage() {
+  const url = SITE + "audio.html";
+  const pageTitle = "اسمع بصوتي — تسجيلات محمد سمير مصباح";
+  const desc =
+    "تسجيلات شعر محمد سمير مصباح بصوته على ساوندكلاود: ١٢ قصيدة مسموعة، ست منها لها نص على الموقع.";
+  const items = [...audioLinked, ...audioExtra];
+  const cards = items
+    .map((it) =>
+      audioCardHtml(it, it.slug ? "poems/" + encodeURIComponent(it.slug) + ".html" : "")
+    )
+    .join("\n");
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "اسمع بصوتي",
+    url: url,
+    inLanguage: "ar",
+    description: desc,
+    isPartOf: { "@type": "WebSite", name: NAME, url: SITE },
+    about: { "@type": "Person", name: NAME, url: SITE },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: items.length,
+      itemListElement: items.map((it, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: {
+          "@type": "AudioObject",
+          name: it.title,
+          url: safeUrl(it.url),
+          inLanguage: "ar"
+        }
+      }))
+    }
+  };
+  const crumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "الرئيسية", item: SITE },
+      { "@type": "ListItem", position: 2, name: "اسمع بصوتي", item: url }
+    ]
+  };
+  return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VKTZ52ZCX4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VKTZ52ZCX4');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(pageTitle)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta name="author" content="${esc(NAME)}">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="${esc(pageTitle)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${esc(url)}">
+<meta property="og:image" content="${esc(SHARE_IMAGE)}">
+<meta property="og:image:alt" content="${esc(SHARE_IMAGE_ALT)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(pageTitle)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${esc(SHARE_IMAGE)}">
+<meta name="twitter:image:alt" content="${esc(SHARE_IMAGE_ALT)}">
+<link rel="canonical" href="${esc(url)}">
+<link rel="alternate" type="application/rss+xml" title="${esc(NAME)} — مقالات وقصائد" href="feed.xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/img/icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script type="application/ld+json">
+${JSON.stringify(ld, null, 2)}
+</script>
+<script type="application/ld+json">
+${JSON.stringify(crumb, null, 2)}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+${AUDIO_HEADER}
+
+<main id="main" class="section">
+  <div class="wrap audio-page">
+    <header class="section-head audio-head">
+      <div>
+        <p class="eyebrow">صوت</p>
+        <h1 class="section-title">اسمع بصوتي</h1>
+        <p class="audio-lead">تسجيلاتي بصوتي على ساوندكلاود. الستة الأولى قصائد ليها نص على الموقع، والستة اللي بعدها مالهاش نص مكتوب هنا.</p>
+      </div>
+      <a class="audio-all" href="poems.html">كل القصائد <span aria-hidden="true">←</span></a>
+    </header>
+    <div class="audio-grid">
+${cards}
+    </div>
+    <p class="seal"><img src="assets/img/logo-seal-round-400.webp" alt="ختم محمد سمير مصباح" width="44" height="44" loading="lazy" decoding="async"></p>
+    <p class="audio-source"><a href="https://soundcloud.com/mohamed-samir-7" target="_blank" rel="noopener">كل التسجيلات على ساوندكلاود ↗</a></p>
+  </div>
+</main>
+
+${ROOT_FOOTER}
+
+<script src="assets/audio-player.js" defer></script>
+<script>
+(function(){
+  document.getElementById('year').textContent = new Date().getFullYear();
+  var toggle = document.getElementById('navToggle');
+  var nav = document.getElementById('siteNav');
+  if (toggle && nav){
+    toggle.addEventListener('click', function(){
+      var open = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.addEventListener('click', function(ev){
+      if (ev.target.tagName === 'A'){
+        nav.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
+`;
+}
+
+const AUDIO_HEADER = `  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">${esc(NAME)}</a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="القائمة">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="التنقل الرئيسي">
+        <a href="index.html">الرئيسية</a>
+        <a href="index.html#about">عن الكاتب</a>
+        <a href="index.html#works">الإصدارات</a>
+        <a href="poems.html">قصائد</a>
+        <a href="audio.html" aria-current="page">اسمع بصوتي</a>
+        <a href="articles.html">اقرأ المقالات</a>
+        <a href="index.html#articles">روابط المقالات</a>
+        <a href="index.html#contact">تواصل</a>
+      </nav>
+    </div>
+  </header>`;
+
 /* ------------------------------------------------- sitemap.xml */
 const today = new Date().toISOString().slice(0, 10);
 const images = [
@@ -1076,6 +1285,12 @@ ${images}
     <lastmod>${today}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>${SITE}audio.html</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 ${allArticles
   .map(
@@ -1143,8 +1358,16 @@ siteArticles.forEach((a) => {
   });
 });
 
-feedEntries.sort((a, b) => String(b.day || "").localeCompare(String(a.day || "")));
+/* صفحة الصوت: صفحة مش عنصر بتاريخ، فبتنزل آخر الـfeed */
+feedEntries.push({
+  title: "اسمع بصوتي — تسجيلات القصائد",
+  link: SITE + "audio.html",
+  day: "",
+  category: "صوت",
+  description: "تسجيلات شعر محمد سمير مصباح بصوته على ساوندكلاود."
+});
 
+feedEntries.sort((a, b) => String(b.day || "").localeCompare(String(a.day || "")));
 const feedItemsXml = feedEntries
   .map((e) => {
     const parts = [
@@ -1175,9 +1398,10 @@ ${feedItemsXml}
 `;
 
 writeFileSync(resolve(ROOT, "index.html"), html, "utf8");
+writeFileSync(resolve(ROOT, "audio.html"), audioPage(), "utf8");
 writeFileSync(resolve(ROOT, "sitemap.xml"), sitemap, "utf8");
 writeFileSync(resolve(ROOT, "feed.xml"), feed, "utf8");
 
 console.log(
-  `تم: ${books.length} كتاب، ${articles.length} رابط مقال، ${siteArticles.length} مقال على الموقع، ${poems.length} قصيدة، ${links.length} رابط، ${feedEntries.length} عنصر في feed.xml. sitemap lastmod=${today}`
+  `تم: ${books.length} كتاب، ${articles.length} رابط مقال، ${siteArticles.length} مقال على الموقع، ${poems.length} قصيدة، ${audioLinked.length + audioExtra.length} تسجيل صوتي، ${links.length} رابط، ${feedEntries.length} عنصر في feed.xml. sitemap lastmod=${today}`
 );

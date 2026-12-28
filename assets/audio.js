@@ -31,3 +31,16 @@ window.SITE_AUDIO = {
     "track": "الدنيا"
   }
 };
+
+/* ============================================================
+   تسجيلات تانية بصوته على ساوندكلاود، لقصائد مالهاش نص مكتوب
+   على الموقع. العنوان زي ما هو على التراك في ساوندكلاود.
+   ============================================================ */
+window.SITE_AUDIO_EXTRA = [
+  { "title": "جريمة دنيا", "url": "https://soundcloud.com/mohamed-samir-7/s0ucvhel9qwl" },
+  { "title": "دوكة", "url": "https://soundcloud.com/mohamed-samir-7/jjczienmwsrd" },
+  { "title": "الله يسامحك يا ضمير", "url": "https://soundcloud.com/mohamed-samir-7/y4svawlqcexu" },
+  { "title": "زي الدراويش", "url": "https://soundcloud.com/mohamed-samir-7/1ttun4z4mnmo" },
+  { "title": "طيارة العمر الغاب", "url": "https://soundcloud.com/mohamed-samir-7/22pzm1lyhdo1" },
+  { "title": "أنا", "url": "https://soundcloud.com/mohamed-samir-7/e9g9laidbys3" }
+];
