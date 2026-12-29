@@ -135,6 +135,8 @@
 
   @media (max-width:640px){
     .oform{grid-template-columns:1fr}
+    .submit-row{flex-direction:column-reverse;align-items:stretch;gap:.7rem}
+    .submit-row .total{order:-1}
     .submit-row .btn{width:100%}
     .osummary{grid-template-columns:1fr;gap:.2rem 0}
     .osummary dd{margin-bottom:.7rem}
@@ -229,7 +231,7 @@
               <p class="price" data-price></p>
             </button>
           </div>
-          <p class="privacy">النسخة الورقية بتتشحن لكل المحافظات، ومصاريف الشحن بتتحدد حسب المحافظة وبتتأكد معاك على واتساب قبل الإرسال.</p>
+          <p class="privacy">النسخة الورقية بتتشحن لكل المحافظات، ومصاريف الشحن بتتحدد حسب المحافظة وبتتأكد معاك قبل الإرسال.</p>
         </div>
 
         <form class="block" id="orderForm" novalidate>
