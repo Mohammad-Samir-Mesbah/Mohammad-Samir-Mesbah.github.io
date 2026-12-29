@@ -164,7 +164,7 @@ window.SITE_CONTENT = {
     {
       "label": "Goodreads",
       "icon": "goodreads",
-      "url": "https://www.goodreads.com/mohamedsamir"
+      "url": "https://www.goodreads.com/author/show/6763784"
     },
     {
       "label": "Linkedin",

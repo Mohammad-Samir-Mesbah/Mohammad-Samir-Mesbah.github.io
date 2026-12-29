@@ -1294,6 +1294,44 @@ ${ARTICLE_FOOTER}
 `;
 }
 
+
+/* JSON-LD لصفحات القوائم: CollectionPage + ItemList + BreadcrumbList */
+function collectionLd({ url, name, desc, items, crumbName, about }) {
+  const page = {
+    "@type": "CollectionPage",
+    "@id": url + "#page",
+    url,
+    name,
+    description: desc,
+    inLanguage: "ar",
+    isPartOf: { "@type": "WebSite", name: NAME, url: SITE },
+    about
+  };
+  const list = {
+    "@type": "ItemList",
+    "@id": url + "#list",
+    numberOfItems: items.length,
+    itemListElement: items.map((it, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url: it.url,
+      name: it.name
+    }))
+  };
+  const crumb = {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "الرئيسية", item: SITE },
+      { "@type": "ListItem", position: 2, name: crumbName, item: url }
+    ]
+  };
+  return `<script type="application/ld+json">\n${JSON.stringify(
+    { "@context": "https://schema.org", "@graph": [page, list, crumb] },
+    null,
+    2
+  )}\n</script>`;
+}
+
 /* articles.html: قايمة المقالات ثابتة في HTML */
 let articlesHtmlFile = readFileSync(resolve(ROOT, "articles.html"), "utf8");
 {
@@ -1302,6 +1340,23 @@ let articlesHtmlFile = readFileSync(resolve(ROOT, "articles.html"), "utf8");
   articlesHtmlFile = articlesHtmlFile.replace(
     re,
     (m, open, close) => open + (allArticles.length ? "\n" + articleListHtml + "\n      " : "") + close
+  );
+  articlesHtmlFile = articlesHtmlFile.replace(
+    /(<!--prerender:collection-jsonld-->)[\s\S]*?(<!--\/prerender:collection-jsonld-->)/,
+    (m, open, close) =>
+      open +
+      collectionLd({
+        url: SITE + "articles.html",
+        name: "مقالات محمد سمير مصباح — ١٢ مقالًا",
+        desc: "١٢ مقالًا لمحمد سمير مصباح: قراءات في الرواية العالمية وأدب الأطفال، منشورة في مدى مصر والمنصة والخليج ومصر المحروسة.",
+        crumbName: "اقرأ المقالات",
+        about: { "@type": "Person", name: NAME, url: SITE },
+        items: allArticles.map((a) => ({
+          url: SITE + "articles/" + encodeURIComponent(a.slug) + ".html",
+          name: a.title
+        }))
+      }) +
+      close
   );
   writeFileSync(resolve(ROOT, "articles.html"), articlesHtmlFile, "utf8");
   mkdirSync(resolve(ROOT, "articles"), { recursive: true });
@@ -1318,6 +1373,23 @@ let poemsHtmlFile = readFileSync(resolve(ROOT, "poems.html"), "utf8");
   poemsHtmlFile = poemsHtmlFile.replace(
     re,
     (m, open, close) => open + (poems.length ? "\n" + poemListHtml + "\n      " : "") + close
+  );
+  poemsHtmlFile = poemsHtmlFile.replace(
+    /(<!--prerender:collection-jsonld-->)[\s\S]*?(<!--\/prerender:collection-jsonld-->)/,
+    (m, open, close) =>
+      open +
+      collectionLd({
+        url: SITE + "poems.html",
+        name: "قصائد عامية لمحمد سمير مصباح — ٤٣ قصيدة",
+        desc: "٤٣ قصيدة عامية لمحمد سمير مصباح من ديوان «من أسباب البكا»: النصوص كاملة، وست قصايد منها مسموعة بصوته.",
+        crumbName: "قصائد",
+        about: { "@type": "Book", name: "من أسباب البكا", inLanguage: "ar", author: { "@type": "Person", name: NAME, url: SITE } },
+        items: poems.map((p) => ({
+          url: SITE + "poems/" + encodeURIComponent(p.slug) + ".html",
+          name: p.title
+        }))
+      }) +
+      close
   );
   writeFileSync(resolve(ROOT, "poems.html"), poemsHtmlFile, "utf8");
   mkdirSync(resolve(ROOT, "poems"), { recursive: true });
