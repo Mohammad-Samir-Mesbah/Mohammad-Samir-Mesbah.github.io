@@ -632,15 +632,15 @@ const SEO_META = {
   },
   "cesare-pavese": {
     "title": "«تشيزاري بافيزي: أن تحيا والموت داخلك» — محمد سمير مصباح",
-    "desc": "قراءة في حياة تشيزاري بافيزي ونهايته في غرفة فندق في تورينو سنة 1950، وفي كتاباته اللي عاشت بعد موته. مقال محمد سمير مصباح على المنصة."
+    "desc": "قراءة في حياة وموت تشيزاري بافيزي: أمّه، وحبّه، وسجنه، وكتاباته اللي عاشت بعده، ونهايته في غرفة فندق في تورينو سنة 1950. مقال محمد سمير مصباح على المنصة."
   },
   "botzati-pop-art": {
     "title": "«بوتزاتي.. روائي يعيد تفسير فن البوب» — محمد سمير مصباح",
-    "desc": "دينو بوتزاتي، الروائي الإيطالي اللي أعاد تفسير فن البوب، من مقابلة تلفزيونية سنة 1962 لحد أعماله اللي سابت أثر. مقال محمد سمير مصباح على الخليج."
+    "desc": "دينو بوتزاتي، الروائي الإيطالي اللي أعاد تفسير فن البوب: من مقابلة تلفزيونية سنة 1962 لأعماله الفنية وقصيدته المصورة عن أورفي. مقال محمد سمير مصباح على الخليج."
   },
   "nelson-algren": {
     "title": "«نيلسون ألجرين.. الروائي ذو القلب الذهبي» — محمد سمير مصباح",
-    "desc": "سيرة نيلسون ألجرين صاحب «الرجل ذو الذراع الذهبية»، والراجل اللي ناس كتير فاكراه طرف تاني في رسايل سيمون دي بوفوار. مقال على الخليج."
+    "desc": "سيرة نيلسون ألجرين صاحب «الرجل ذو الذراع الذهبية»، والراجل اللي ناس كتير فاكراه طرف تاني في رسايل سيمون دي بوفوار، وليه ساب الكتابة. مقال في صحيفة الخليج."
   },
   "animal-farm": {
     "title": "«مزرعة الحيوان» لأورويل: لا تحلموا بعالم سعيد — محمد سمير مصباح",
@@ -656,27 +656,27 @@ const SEO_META = {
   },
   "kids-books-1-sadeeqi-allah": {
     "title": "كتب للأطفال يقرأها الكبار | 1- «صديقي الله» لزياد رحباني — محمد سمير مصباح",
-    "desc": "زياد الرحباني كتب ديوانه الأول وهو عيّل، وبيتكلم فيه مع ربنا كإنه صاحبه: يلعب معاه ويعاتبه. الحلقة الأولى من «كتب للأطفال يقرأها الكبار»."
+    "desc": "زياد الرحباني كتب ديوانه الأول وهو عيّل، وبيتكلم فيه مع ربنا كإنه صاحبه: يلعب معاه ويعاتبه ويحاسبه. الحلقة الأولى من سلسلة «كتب للأطفال يقرأها الكبار»."
   },
   "kids-books-2-little-prince": {
     "title": "كتب للأطفال يقرأها الكبار | 2- «الأمير الصغير» — محمد سمير مصباح",
-    "desc": "«الأمير الصغير»: طفل طلع من كوكب صغير وساب وراه وردة، وتعلّم من ثعلب إن الحاجة الحقيقية مش باينة للعين. الحلقة التانية من السلسلة."
+    "desc": "«الأمير الصغير»: طفل طلع من كوكب صغير وساب وراه وردة، وتعلّم من ثعلب إن الحاجة الحقيقية مش باينة للعين. الحلقة التانية من «كتب للأطفال يقرأها الكبار»."
   },
   "kids-books-3-not-all-dreams": {
     "title": "كتب للأطفال يقرأها الكبار | 3- «ليس كل الأحلام قصائد» — محمد سمير مصباح",
-    "desc": "ديوان شعر كتبه أطفال في هولندا، ووصل لعبد الرحمن الماجدي هناك فترجمه للعربي. الحلقة التالتة من «كتب للأطفال يقرأها الكبار»."
+    "desc": "ديوان شعر كتبه أطفال في هولندا، ووصل لعبد الرحمن الماجدي هناك فترجمه للعربي. الحلقة التالتة من سلسلة «كتب للأطفال يقرأها الكبار» عن كتب تشدّ الكبار كمان."
   },
   "kids-books-4-mickey": {
     "title": "كتب للأطفال يقرأها الكبار | 4- مجلة ميكي — محمد سمير مصباح",
-    "desc": "مجلة ميكي: ليه مدينة البط كانت أول مدرسة قراءة لكتير مننا، وليه العالم لسه بخير فيها. الحلقة الرابعة من «كتب للأطفال يقرأها الكبار»."
+    "desc": "مجلة ميكي: ليه مدينة البط كانت أول مدرسة قراءة لكتير مننا، وليه العالم لسه بخير فيها، والحنين لعدد قديم. الحلقة الرابعة من «كتب للأطفال يقرأها الكبار»."
   },
   "kids-books-5-aghani": {
     "title": "كتب للأطفال يقرأها الكبار | 5- «أغنيات إلى الأشياء الجميلة» — محمد سمير مصباح",
-    "desc": "«أغنيات إلى الأشياء الجميلة»: ديوان تصاحبه رسومات صفاء نبعة اللي خدت جائزة التميز في الرسم لأدب الطفل. الحلقة الخامسة والأخيرة."
+    "desc": "«أغنيات إلى الأشياء الجميلة»: ديوان المسيري اللي كتبه لطفلته، برسومات صفاء نبعة اللي خدت عنها جائزة التميز في الرسم لأدب الطفل. الحلقة الخامسة والأخيرة."
   },
   "salat-khasa": {
     "title": "«صلاة خاصة» تكشف عورات الماضي والحاضر — محمد سمير مصباح",
-    "desc": "قراءة في رواية «صلاة خاصة» لصبحي موسى: تاريخ الكنيسة المصرية وصراعاتها، وقصة حب بعد يناير 2011. مقال في مصر المحروسة."
+    "desc": "قراءة في رواية «صلاة خاصة» لصبحي موسى: تاريخ الكنيسة المصرية وصراعاتها، وقصة حب بعد يناير 2011، ورفض الآخر بسبب الدين أو العرق. مقال في مجلة مصر المحروسة."
   }
 };
 
@@ -691,10 +691,20 @@ const SENTENCE_END = /[.،؛:؟!»"]/;
 /* نص المقال زي ما هو: كل فقرة <p>، والعناوين الفرعية القصيرة <h2>،
    وسطر النشر «نُشر في …» بشكل ملاحظة. مفيش أي تغيير في الكلمات. */
 function articleBodyHtml(body) {
-  return articleBlocks(body)
+  const blocks = articleBlocks(body);
+  /* لو النص فيه عناوين مكتوبة صراحة بـ«### »، نعتمد عليها هي بس: أي فقرة
+     تانية تفضل <p> زي ما هي، والسطور اللي جوه فقرة واحدة (سطر جديد مفرد)
+     تفضل <br>. ده اللي بيخلّي أبيات الشعر تنزل سطر ورا سطر من غير ما
+     تتحول لعناوين فرعية. */
+  const explicit = blocks.some((p) => /^###\s+/.test(p));
+  return blocks
     .map((p) => {
       const html = esc(p).replace(/\n/g, "<br>");
       if (/^نُشر في/.test(p)) return `<p class="a-note">${html}</p>`;
+      if (explicit) {
+        if (/^###\s+/.test(p)) return `<h2 class="a-sub">${esc(p.replace(/^###\s+/, ""))}</h2>`;
+        return `<p>${html}</p>`;
+      }
       if (p.length <= 45 && !SENTENCE_END.test(p)) return `<h2 class="a-sub">${html}</h2>`;
       return `<p>${html}</p>`;
     })
@@ -771,6 +781,12 @@ const ARTICLE_STYLE = `  .article-page{padding-block:48px 80px}
   .a-orig{max-width:38rem;margin:26px 0 0}
   .a-orig a{display:inline-block;padding:12px 22px;background:var(--terra);color:#fff;text-decoration:none;border-radius:var(--radius);font-weight:700}
   .a-orig a:hover{background:var(--terra-deep)}
+  .a-credit{max-width:38rem;margin:34px 0 0;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem;line-height:1.9}
+  .a-credit a{color:var(--terra);text-decoration:none}
+  .a-credit a:hover{text-decoration:underline}
+  .a-more-link{max-width:38rem;margin:12px 0 0;font-size:.95rem}
+  .a-more-link a{color:var(--terra);font-weight:700;text-decoration:none}
+  .a-more-link a:hover{text-decoration:underline}
   .a-nav{max-width:38rem;margin:40px 0 0;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;font-size:.98rem}
   .a-nav a{color:var(--terra);text-decoration:none}
   .a-nav .lbl{display:block;color:var(--muted);font-size:.8rem;margin-bottom:2px}
@@ -843,7 +859,7 @@ function articlePage(a, idx) {
   };
   if (day) ld.datePublished = day;
   if (a.series) ld.isPartOf = { "@type": "CreativeWorkSeries", name: a.series };
-  if (a.outlet) ld.publisher = { "@type": "Organization", name: a.outlet };
+  if (a.url) ld.isBasedOn = a.url;
   if (safeUrl(a.image)) ld.image = abs(a.image);
   else ld.image = SHARE_IMAGE;
   const crumb = {
@@ -866,11 +882,17 @@ function articlePage(a, idx) {
   )}">\n<meta property="og:image:width" content="${shareW}">\n<meta property="og:image:height" content="${shareH}">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="${esc(pageTitle)}">\n<meta name="twitter:description" content="${esc(
     desc
   )}">\n<meta name="twitter:image" content="${esc(shareImage)}">\n<meta name="twitter:image:alt" content="${esc(shareAlt)}">`;
-  const series = a.series
-    ? `\n        <p class="a-series">${esc(a.series)}</p>`
-    : a.kind === "legacy" && a.outlet
-    ? `\n        <p class="a-series">${esc(a.outlet)}</p>`
-    : "";
+  const seriesLabel = a.series || a.outlet || "";
+  const series = seriesLabel ? `\n        <p class="a-series">${esc(seriesLabel)}</p>` : "";
+  /* سطر المصدر: المقال اتنشر أول مرة في المنشور الأصلي، مع لينك الأصل،
+     ولينك لصفحة المقالات. */
+  const creditHtml =
+    a.kind !== "legacy" && a.outlet
+      ? `<p class="a-credit">نُشر هذا المقال أول مرة في ${
+          a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.outlet)}</a>` : esc(a.outlet)
+        }${a.date ? ` في ${esc(a.date)}` : ""}.</p>
+      <p class="a-more-link"><a href="../articles.html">اقرأ المزيد في صفحة المقالات</a></p>`
+      : "";
   /* المقالات القديمة مالها نص محفوظ: المقتطف + لينك المقال الأصلي، من غير أي نص متألف */
   const bodyHtml =
     a.kind === "legacy"
@@ -945,6 +967,7 @@ ${ARTICLE_HEADER}
       ${figure}
       ${bodyHtml}
       ${a.kind === "legacy" ? "" : `<p class="article-sign">${esc(NAME)}</p>`}
+      ${creditHtml}
       <p class="seal"><img src="../assets/img/logo-seal-round-400.webp" alt="ختم محمد سمير مصباح" width="44" height="44" loading="lazy" decoding="async"></p>
       ${articlePoemHtml(a)}
       ${articlePager(idx)}
