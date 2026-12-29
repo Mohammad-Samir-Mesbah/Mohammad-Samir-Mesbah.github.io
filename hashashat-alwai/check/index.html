@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VKTZ52ZCX4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VKTZ52ZCX4');
+</script>
+<!-- عدّاد الزوار: GoatCounter، من غير كوكيز ولا تتبع شخصي -->
+<script data-goatcounter="https://mohamedsamirmesbah.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فحص الوعي الرقمي — هل يذوب إنسانك في الآلة؟ | محمد سمير مصباح</title>
+<meta name="description" content="أداة تفاعلية مستوحاة من كتاب «هشاشة الوعي»: 13 سؤالًا تكشف كيف تعيد الخوارزميات تشكيل ذاكرتك وهويتك وإحساسك بالزمن. الإجابات تبقى في متصفحك.">
+<meta name="author" content="محمد سمير مصباح">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#f7f1e6">
+<link rel="canonical" href="https://mohammad-samir-mesbah.github.io/hashashat-alwai/check/">
+<meta property="og:url" content="https://mohammad-samir-mesbah.github.io/hashashat-alwai/check/">
+<meta property="og:site_name" content="محمد سمير مصباح">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="فحص الوعي الرقمي — هل يذوب إنسانك في الآلة؟">
+<meta property="og:description" content="أداة تفاعلية مستوحاة من كتاب «هشاشة الوعي» لمحمد سمير مصباح: 13 سؤالًا عن الذاكرة والهوية والزمن والعزلة الرقمية.">
+<meta property="og:image" content="https://mohammad-samir-mesbah.github.io/assets/img/og-hashashat-alwai.jpg">
+<meta property="og:image:alt" content="غلاف كتاب «هشاشة الوعي… حين يذوب الإنسان في الآلة» لمحمد سمير مصباح">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="فحص الوعي الرقمي — هل يذوب إنسانك في الآلة؟">
+<meta name="twitter:description" content="أداة تفاعلية مستوحاة من كتاب «هشاشة الوعي» لمحمد سمير مصباح: 13 سؤالًا عن الذاكرة والهوية والزمن والعزلة الرقمية.">
+<meta name="twitter:image" content="https://mohammad-samir-mesbah.github.io/assets/img/og-hashashat-alwai.jpg">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../../assets/img/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="../../assets/img/icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/css/styles.css">
+<style>
+  /* ---------------- أداة فحص الوعي الرقمي ---------------- */
+  .achero{padding-block:clamp(1.6rem,3vw,2.4rem) clamp(1.6rem,3vw,2.4rem)}
+  .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font-size:.85rem;color:var(--muted);margin:0 0 1.4rem}
+  .crumbs a{color:var(--muted)}
+  .crumbs a:hover{color:var(--terra-deep)}
+  .crumbs .sep{opacity:.6}
+  .achero h1{font-size:clamp(1.9rem,4.2vw,2.9rem);line-height:1.3;margin:.3rem 0 .7rem}
+  .achero .lead{font-size:clamp(1rem,1.6vw,1.08rem);color:var(--ink-soft);line-height:2;max-width:60ch;margin:0 auto}
+
+  .tool{max-width:760px;margin:0 auto;padding-bottom:clamp(2.4rem,6vw,4rem)}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:clamp(1.4rem,4vw,2.6rem)
+  }
+  .tool-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.6rem}
+  .tool-actions .btn{flex:1 1 200px;text-align:center;justify-content:center}
+  .tool-note{font-size:.86rem;color:var(--muted);line-height:1.9;margin-top:1.2rem}
+
+  /* التقدّم */
+  .prog{margin-bottom:1.8rem}
+  .prog-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:.82rem;color:var(--muted);margin-bottom:.55rem}
+  .prog-chip{background:rgba(169,80,47,.09);color:var(--terra-deep);padding:.22rem .7rem;border-radius:2px;font-weight:600}
+  .prog-bar{height:6px;background:var(--sand-300);border-radius:99px;overflow:hidden}
+  .prog-fill{height:100%;width:0;background:var(--terra);border-radius:99px;transition:width .35s var(--ease)}
+  .prog-num{font-variant-numeric:tabular-nums;font-weight:600;color:var(--terra-deep)}
+
+  /* السؤال */
+  .q-text{
+    font-family:"Amiri","Cairo",Georgia,serif;font-weight:700;
+    font-size:clamp(1.25rem,2.6vw,1.6rem);line-height:1.85;color:var(--ink);
+    margin:.2rem 0 1.9rem;min-height:5.5em
+  }
+  .slider-row{margin-bottom:1.6rem}
+  .slider-label{display:flex;justify-content:space-between;align-items:baseline;font-size:.84rem;color:var(--muted);margin-bottom:.7rem}
+  .slider-val{font-variant-numeric:tabular-nums;font-weight:700;color:var(--terra-deep);font-size:1rem}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:99px;
+    background:linear-gradient(to left, var(--sand-400), var(--sand-300));
+    outline:none;margin:0;cursor:pointer
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;width:26px;height:26px;border-radius:50%;
+    background:var(--terra);border:3px solid var(--card);box-shadow:0 2px 8px rgba(31,26,21,.28);cursor:pointer
+  }
+  input[type=range]::-moz-range-thumb{
+    width:22px;height:22px;border-radius:50%;background:var(--terra);
+    border:3px solid var(--card);box-shadow:0 2px 8px rgba(31,26,21,.28);cursor:pointer
+  }
+  input[type=range]:focus-visible{box-shadow:0 0 0 3px rgba(169,80,47,.25)}
+  .slider-ends{display:flex;justify-content:space-between;font-size:.85rem;font-weight:600;color:var(--muted);margin-top:.6rem}
+  .slider-ends span.is-on{color:var(--terra-deep)}
+
+  /* النتيجة */
+  .res-head{text-align:center;margin-bottom:2rem}
+  .res-eyebrow{font-size:.86rem;font-weight:700;color:var(--terra-deep);letter-spacing:.02em}
+  .res-score{
+    font-family:"Amiri",Georgia,serif;font-weight:700;line-height:1;
+    font-size:clamp(3.4rem,10vw,5.2rem);font-variant-numeric:tabular-nums;margin:.5rem 0 .5rem
+  }
+  .res-score small{font-size:.4em;font-weight:700}
+  .res-band{font-size:clamp(.98rem,2vw,1.1rem);color:var(--ink-soft)}
+  .res-band strong{font-weight:700}
+  .band-low{color:#2f6b4f}
+  .band-mid{color:var(--terra-deep)}
+  .band-high{color:#9b2c2c}
+  .res-block{border-top:1px solid var(--line);padding-top:1.5rem;margin-top:1.6rem}
+  .res-block h2{font-size:1.1rem;margin:0 0 1.1rem}
+  .cat{margin-bottom:1rem}
+  .cat:last-child{margin-bottom:0}
+  .cat-top{display:flex;justify-content:space-between;font-size:.9rem;color:var(--ink-soft);margin-bottom:.4rem}
+  .cat-top b{font-variant-numeric:tabular-nums;color:var(--terra-deep)}
+  .cat-bar{height:8px;background:var(--sand-200);border-radius:99px;overflow:hidden}
+  .cat-fill{height:100%;width:0;border-radius:99px;transition:width .7s var(--ease)}
+
+  @media (max-width:600px){
+    .q-text{min-height:0}
+    .tool-actions .btn{flex:1 1 100%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .prog-fill,.cat-fill{transition:none}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "فحص الوعي الرقمي — هل يذوب إنسانك في الآلة؟",
+  "url": "https://mohammad-samir-mesbah.github.io/hashashat-alwai/check/",
+  "inLanguage": "ar",
+  "isPartOf": {
+    "@type": "Book",
+    "name": "هشاشة الوعي… حين يذوب الإنسان في الآلة",
+    "author": {"@type": "Person", "name": "محمد سمير مصباح"},
+    "url": "https://mohammad-samir-mesbah.github.io/hashashat-alwai/"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../index.html">محمد سمير مصباح</a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="القائمة">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="التنقل الرئيسي">
+        <a href="../../index.html">الرئيسية</a>
+        <a href="../../index.html#about">عن الكاتب</a>
+        <a href="../../index.html#works">الإصدارات</a>
+        <a href="../../poems.html">قصائد</a>
+        <a href="../../audio.html">اسمع بصوتي</a>
+        <a href="../../articles.html">اقرأ المقالات</a>
+        <a href="../../index.html#articles">روابط المقالات</a>
+        <a href="../../index.html#contact">تواصل</a>
+      </nav>
+    </div>
+  </header>
+
+<main id="main">
+  <section class="achero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="مسار التصفح">
+        <a href="../../index.html">الرئيسية</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="../index.html">هشاشة الوعي</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span aria-current="page">فحص الوعي الرقمي</span>
+      </nav>
+      <div style="text-align:center">
+        <p class="eyebrow">أداة تفاعلية مستوحاة من كتاب «هشاشة الوعي»</p>
+        <h1>هل يذوب إنسانك في الآلة؟</h1>
+        <p class="lead">مرآة رقمية من 13 سؤالًا تكشف لك كيف تعيد الخوارزميات تشكيل ذاكرتك، هويتك، وإحساسك بالزمن، وتمنحك خطة عملية لاستعادة سيادة وعيك.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool">
+    <div class="wrap" style="max-width:760px">
+
+      <!-- المقدمة -->
+      <div class="card" id="view-intro">
+        <div class="tool-actions">
+          <button type="button" class="btn btn-primary" id="startBtn">بدء فحص الوعي</button>
+          <a class="btn btn-ghost" href="../index.html">العودة إلى صفحة الكتاب</a>
+        </div>
+        <p class="tool-note">تنبيه: النتائج مصممة للمصارحة الفكرية وقد تثير أسئلة وجودية حول عاداتك اليومية.</p>
+        <p class="tool-note">إجاباتك تفضل في متصفحك فقط — لا تُرسل ولا تُخزَّن في أي مكان.</p>
+      </div>
+
+      <!-- الأسئلة -->
+      <div class="card" id="view-quiz" hidden>
+        <div class="prog">
+          <div class="prog-top">
+            <span class="prog-chip" id="qCat">أرشفة الذاكرة</span>
+            <span><span id="qIdx">1</span> / 13</span>
+          </div>
+          <div class="prog-bar"><div class="prog-fill" id="qProg"></div></div>
+        </div>
+        <h2 class="q-text" id="qText" aria-live="polite"></h2>
+        <div class="slider-row">
+          <div class="slider-label">
+            <span>درجة الانطباق عليك</span>
+            <span class="slider-val"><span id="qVal">50</span>%</span>
+          </div>
+          <input type="range" min="0" max="100" step="1" value="50" id="qSlider" aria-label="درجة انطباق السؤال عليك">
+          <div class="slider-ends">
+            <span id="lblNever">أبداً</span>
+            <span id="lblSome">أحياناً</span>
+            <span id="lblAlways">دائماً</span>
+          </div>
+        </div>
+        <div class="tool-actions">
+          <button type="button" class="btn btn-ghost" id="prevBtn" hidden>السابق</button>
+          <button type="button" class="btn btn-primary" id="nextBtn">السؤال التالي</button>
+        </div>
+      </div>
+
+      <!-- النتيجة -->
+      <div class="card" id="view-result" hidden>
+        <div class="res-head">
+          <p class="res-eyebrow">نتيجة فحص الوعي الرقمي</p>
+          <div class="res-score" id="resScore">0<small>%</small></div>
+          <p class="res-band">نسبة ذوبان الوعي في الآلة · <strong id="resBand"></strong></p>
+        </div>
+        <div class="res-block">
+          <h2>تحليل القطاعات الأربعة</h2>
+          <div id="resCats"></div>
+        </div>
+        <div class="tool-actions">
+          <a class="btn btn-primary" href="https://hashashat-alwai.cntxt.workers.dev/#pricing">اطلب نسختك</a>
+          <a class="btn btn-ghost" href="../index.html">ارجع لصفحة الكتاب</a>
+        </div>
+        <div class="tool-actions" style="margin-top:.75rem">
+          <button type="button" class="btn btn-ghost" id="resetBtn" style="flex:0 1 auto">إعادة الفحص</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img class="footer-seal" src="../../assets/img/logo-seal-round-400.webp" alt="ختم محمد سمير مصباح" width="64" height="64" loading="lazy" decoding="async">
+        <p class="copyright">© <span id="year">2026</span> محمد سمير مصباح. جميع الحقوق محفوظة.</p>
+      </div>
+      <p class="footer-links">
+        <a href="https://soundcloud.com/mohamed-samir-7/sets/mopqysjwh3vt" target="_blank" rel="noopener">ساوند كلاود</a>
+        <a href="https://www.goodreads.com/mohamedsamir" target="_blank" rel="noopener">جودريدز</a>
+        <a href="https://www.linkedin.com/in/mohamed-samir-pm/" target="_blank" rel="noopener">لينكد إن</a>
+        <a href="https://x.com/M_SamirMosbah" target="_blank" rel="noopener">إكس</a>
+        <a href="https://www.youtube.com/@mohamed3samir" target="_blank" rel="noopener">يوتيوب</a>
+      </p>
+    </div>
+  </footer>
+
+<script>
+/* ============================================================
+   فحص الوعي الرقمي — كل الحساب في المتصفح، ولا إرسال لأي مكان
+   ============================================================ */
+(function(){
+  var CATS = {
+    Memory:    "أرشفة الذاكرة",
+    Identity:  "صناعة الهوية",
+    Time:      "سيولة الزمن",
+    Isolation: "العزلة الخوارزمية"
+  };
+
+  var QUESTIONS = [
+    {id:1,  cat:"Memory",    weight:2, text:'عندما تريد تذكر معلومة بسيطة (رقم هاتف، عنوان)، هل تلجأ فوراً إلى هاتفك دون محاولة التذكر؟'},
+    {id:2,  cat:"Time",      weight:3, text:'هل تشعر أن الوقت يمر بسرعة مخيفة "فوري" وأنت تتصفح منصات التواصل، لتكتشف ضياع ساعات دون وعي؟'},
+    {id:3,  cat:"Identity",  weight:3, text:'هل تقوم بتعديل آرائك أو صورك الشخصية لتتناسب مع ما تعتقد أنه سيجلب "إعجابات" أكثر؟'},
+    {id:4,  cat:"Isolation", weight:2, text:'هل تلاحظ أن المحتوى الذي يظهر لك يؤكد دائماً وجهة نظرك الحالية ونادراً ما يتحداها؟'},
+    {id:5,  cat:"Memory",    weight:3, text:'هل تشعر بـ "ضبابية" في ذكرياتك الشخصية القديمة التي لم توثقها بصور رقمية؟'},
+    {id:6,  cat:"Time",      weight:2, text:'هل تجد صعوبة في الجلوس بصمت لمدة 10 دقائق دون التحقق من أي شاشة؟'},
+    {id:7,  cat:"Identity",  weight:2, text:'هل تشعر بنوع من القلق أو "النقص" إذا لم تشارك لحظاتك المميزة رقمياً؟'},
+    {id:8,  cat:"Isolation", weight:3, text:'هل تشعر أن علاقتك بالأشخاص عبر الشاشة أصبحت أكثر واقعية من علاقتك بهم وجهاً لوجه؟'},
+    {id:9,  cat:"Identity",  weight:3, text:'هل تجد صعوبة متزايدة في صياغة أفكارك أو رسائلك دون الاعتماد على "الإكمال التلقائي" أو أدوات الذكاء الاصطناعي؟'},
+    {id:10, cat:"Time",      weight:3, text:'هل تشعر أن الواقع الحقيقي "ممل" أو "بطيء جداً" مقارنة بسرعة وتتابع الفيديوهات القصيرة (Reels/Shorts)؟'},
+    {id:11, cat:"Memory",    weight:2, text:'هل تلاحظ تراجع قدرتك على تخيل المشاهد ذهنياً عند القراءة، لاعتياد عقلك على استقبال الصور الجاهزة؟'},
+    {id:12, cat:"Isolation", weight:2, text:'هل تجد نفسك تتبنى اهتمامات أو هوايات جديدة فجأة لمجرد أن الخوارزمية أغرقتك بمحتوى عنها؟'},
+    {id:13, cat:"Identity",  weight:3, text:'عندما تكون في مكان ساحر، هل تفكر في "كيف سيبدو هذا في الصورة" قبل أن تستمتع به بحواسك المجردة؟'}
+  ];
+
+  var answers = {};
+  var idx = 0;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var vIntro = $("view-intro"), vQuiz = $("view-quiz"), vResult = $("view-result");
+
+  function show(view){
+    vIntro.hidden = view !== "intro";
+    vQuiz.hidden = view !== "quiz";
+    vResult.hidden = view !== "result";
+  }
+
+  function paint(){
+    var q = QUESTIONS[idx];
+    $("qCat").textContent = CATS[q.cat];
+    $("qIdx").textContent = idx + 1;
+    $("qProg").style.width = ((idx + 1) / QUESTIONS.length * 100) + "%";
+    $("qText").textContent = q.text;
+    var val = answers[q.id];
+    if (val === undefined) val = 50;
+    $("qSlider").value = val;
+    $("qVal").textContent = val;
+    marks(val);
+    $("prevBtn").hidden = idx === 0;
+    $("nextBtn").textContent = idx === QUESTIONS.length - 1 ? "عرض نتيجة الفحص" : "السؤال التالي";
+  }
+
+  function marks(val){
+    $("lblNever").className  = val < 30 ? "is-on" : "";
+    $("lblSome").className   = (val >= 30 && val <= 70) ? "is-on" : "";
+    $("lblAlways").className = val > 70 ? "is-on" : "";
+  }
+
+  $("qSlider").addEventListener("input", function(){
+    var v = Number(this.value);
+    answers[QUESTIONS[idx].id] = v;
+    $("qVal").textContent = v;
+    marks(v);
+  });
+
+  function compute(){
+    var total = 0, i, q, v;
+    var sums = {Memory:0, Identity:0, Time:0, Isolation:0};
+    var counts = {Memory:0, Identity:0, Time:0, Isolation:0};
+    for (i = 0; i < QUESTIONS.length; i++){
+      q = QUESTIONS[i];
+      v = answers[q.id];
+      if (v === undefined) v = 50;
+      total += v;
+      sums[q.cat] += v;
+      counts[q.cat] += 1;
+    }
+    var cats = {};
+    for (var k in sums){ cats[k] = counts[k] ? sums[k] / counts[k] : 0; }
+    return {score: total / QUESTIONS.length, categoryScores: cats};
+  }
+
+  function band(score){
+    var b = Math.round(score);
+    if (b > 75) return {label:"ذوبان مرتفع في الآلة", cls:"band-high"};
+    if (b > 40) return {label:"هشاشة متنامية وتشتت ملحوظ", cls:"band-mid"};
+    return {label:"وعي متماسك نسبياً", cls:"band-low"};
+  }
+
+  function catColor(p){
+    if (p > 70) return "#9b2c2c";
+    if (p > 40) return "var(--terra)";
+    return "#2f6b4f";
+  }
+
+  function renderResult(){
+    var r = compute();
+    var rounded = Math.round(r.score);
+    $("resScore").innerHTML = rounded + "<small>%</small>";
+    var b = band(r.score);
+    var bandEl = $("resBand");
+    bandEl.textContent = b.label;
+    bandEl.className = b.cls;
+
+    var wrap = $("resCats");
+    wrap.innerHTML = "";
+    ["Memory","Identity","Time","Isolation"].forEach(function(key){
+      var p = r.categoryScores[key];
+      var row = document.createElement("div");
+      row.className = "cat";
+      row.innerHTML =
+        '<div class="cat-top"><span>' + CATS[key] + '</span><b>' + Math.round(p) + '%</b></div>' +
+        '<div class="cat-bar"><div class="cat-fill" style="width:' + p + '%;background:' + catColor(p) + '"></div></div>';
+      wrap.appendChild(row);
+    });
+  }
+
+  $("startBtn").addEventListener("click", function(){
+    idx = 0;
+    answers = {};
+    show("quiz");
+    paint();
+    document.querySelector(".tool").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  $("nextBtn").addEventListener("click", function(){
+    if (answers[QUESTIONS[idx].id] === undefined) answers[QUESTIONS[idx].id] = Number($("qSlider").value);
+    if (idx < QUESTIONS.length - 1){
+      idx += 1;
+      paint();
+    } else {
+      renderResult();
+      show("result");
+      document.querySelector(".tool").scrollIntoView({behavior:"smooth", block:"start"});
+    }
+  });
+
+  $("prevBtn").addEventListener("click", function(){
+    if (idx > 0){ idx -= 1; paint(); }
+  });
+
+  $("resetBtn").addEventListener("click", function(){
+    idx = 0;
+    answers = {};
+    show("intro");
+    document.querySelector(".tool").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+  var toggle = document.getElementById("navToggle");
+  var nav = document.getElementById("siteNav");
+  if (toggle && nav){
+    toggle.addEventListener("click", function(){
+      var open = nav.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    nav.addEventListener("click", function(ev){
+      if (ev.target.tagName === "A"){
+        nav.classList.remove("is-open");
+        toggle.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
