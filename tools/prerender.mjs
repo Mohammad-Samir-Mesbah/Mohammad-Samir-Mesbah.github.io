@@ -143,15 +143,19 @@ const worksHtml = books
     if (url) links.push({ href: url, label: b.urlLabel || "تفاصيل الكتاب" });
     const buy = safeUrl(b.buyUrl);
     if (buy) links.push({ href: buy, label: b.buyLabel || "للشراء" });
+    /* صفحة الكتاب المستقلة على الموقع: بتتقدم على لينك الشراء */
+    const bookPage = safeUrl(b.pageUrl);
+    if (bookPage) links.unshift({ href: bookPage, label: b.pageLabel || "صفحة الكتاب", primary: true });
     const linksHtml = links.length
       ? `<div class="book-links">${links
-          .map(
-            (l) =>
-              l.download
-                ? `<a class="btn btn-primary" href="${esc(l.href)}" target="_blank" rel="noopener"><span aria-hidden="true">⤓</span>${esc(l.label)}</a>`
-                : `<a class="book-link" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(
-                    l.label
-                  )}<span aria-hidden="true">↗</span></a>`
+          .map((l) =>
+            l.primary
+              ? `<a class="btn btn-primary" href="${esc(l.href)}">${esc(l.label)}</a>`
+              : l.download
+              ? `<a class="btn btn-primary" href="${esc(l.href)}" target="_blank" rel="noopener"><span aria-hidden="true">⤓</span>${esc(l.label)}</a>`
+              : `<a class="book-link" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(
+                  l.label
+                )}<span aria-hidden="true">↗</span></a>`
           )
           .join("")}</div>`
       : "";
@@ -1283,6 +1287,16 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
     <priority>1.0</priority>
 ${images}
   </url>
+${(C.pages || [])
+  .map(
+    (p) => `  <url>
+    <loc>${SITE}${String(p.url || "").replace(/^\//, "")}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>${p.changefreq || "monthly"}</changefreq>
+    <priority>${p.priority || "0.8"}</priority>
+  </url>`
+  )
+  .join("\n")}
   <url>
     <loc>${SITE}poems.html</loc>
     <lastmod>${today}</lastmod>

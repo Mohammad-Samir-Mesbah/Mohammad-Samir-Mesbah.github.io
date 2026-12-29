@@ -215,8 +215,13 @@
       if (url) links.push({ href: url, label: b.urlLabel || "تفاصيل الكتاب" });
       var buyUrl = safeUrl(b.buyUrl);
       if (buyUrl) links.push({ href: buyUrl, label: b.buyLabel || "للشراء" });
+      var pageUrl = safeUrl(b.pageUrl);
+      if (pageUrl) links.unshift({ href: pageUrl, label: b.pageLabel || "صفحة الكتاب", primary: true });
       if (links.length) {
         body.appendChild(el("div", { class: "book-links" }, links.map(function (l) {
+          if (l.primary) {
+            return el("a", { class: "btn btn-primary", href: l.href }, [l.label]);
+          }
           if (l.download) {
             return el("a", {
               class: "btn btn-primary",

@@ -60,6 +60,8 @@ window.SITE_CONTENT = {
       "coverAlt": "غلاف كتاب «هشاشة الوعي… حين يذوب الإنسان في الآلة» لمحمد سمير مصباح، بخلفية زرقاء داكنة ورسم لوجه إنسان يتداخل مع شاشة مضيئة.",
       "url": "https://www.goodreads.com/book/show/268163627",
       "urlLabel": "الكتاب على جودريدز",
+      "pageUrl": "hashashat-alwai/",
+      "pageLabel": "صفحة الكتاب",
       "buyUrl": "https://hashashat-alwai.cntxt.workers.dev/",
       "buyLabel": "اطلب نسختك"
     }
@@ -181,6 +183,13 @@ window.SITE_CONTENT = {
       "label": "مقالات في مدى مصر",
       "icon": "link",
       "url": "https://www.madamasr.com/contributor/%D9%85%D8%AD%D9%85%D8%AF-%D8%B3%D9%85%D9%8A%D8%B1-%D9%85%D8%B5%D8%A8%D8%A7%D8%AD/"
+    }
+  ],
+  "pages": [
+    {
+      "url": "hashashat-alwai/",
+      "changefreq": "monthly",
+      "priority": "0.9"
     }
   ]
 };
