@@ -217,6 +217,8 @@
       if (buyUrl) links.push({ href: buyUrl, label: b.buyLabel || "للشراء" });
       var pageUrl = safeUrl(b.pageUrl);
       if (pageUrl) links.unshift({ href: pageUrl, label: b.pageLabel || "صفحة الكتاب", primary: true });
+      var toolUrl = safeUrl(b.toolUrl);
+      if (toolUrl) links.splice(1, 0, { href: toolUrl, label: b.toolLabel || "الأداة" });
       if (links.length) {
         body.appendChild(el("div", { class: "book-links" }, links.map(function (l) {
           if (l.primary) {

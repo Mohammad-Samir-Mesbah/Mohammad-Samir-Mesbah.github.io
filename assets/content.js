@@ -62,6 +62,8 @@ window.SITE_CONTENT = {
       "urlLabel": "الكتاب على جودريدز",
       "pageUrl": "hashashat-alwai/",
       "pageLabel": "صفحة الكتاب",
+      "toolUrl": "hashashat-alwai/check/",
+      "toolLabel": "فحص الوعي الرقمي",
       "buyUrl": "https://hashashat-alwai.cntxt.workers.dev/",
       "buyLabel": "اطلب نسختك"
     }
