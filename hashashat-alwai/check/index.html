@@ -113,6 +113,13 @@
   .cat:last-child{margin-bottom:0}
   .cat-top{display:flex;justify-content:space-between;font-size:.9rem;color:var(--ink-soft);margin-bottom:.4rem}
   .cat-top b{font-variant-numeric:tabular-nums;color:var(--terra-deep)}
+
+  /* بلوك التشخيص المخصص */
+  .ai-block{border-top:1px solid var(--line);padding-top:1.5rem;margin-top:1.6rem}
+  .ai-block h2{font-size:1.1rem;margin:0 0 1rem}
+  #aiOut{font-size:1.02rem;line-height:2;color:var(--ink);white-space:pre-line}
+  .ai-note{margin:.9rem 0 0;font-size:.78rem;color:var(--ink-soft);line-height:1.7}
+
   .cat-bar{height:8px;background:var(--sand-200);border-radius:99px;overflow:hidden}
   .cat-fill{height:100%;width:0;border-radius:99px;transition:width .7s var(--ease)}
 
@@ -189,7 +196,7 @@
           <a class="btn btn-ghost" href="../index.html">العودة إلى صفحة الكتاب</a>
         </div>
         <p class="tool-note">تنبيه: النتائج مصممة للمصارحة الفكرية وقد تثير أسئلة وجودية حول عاداتك اليومية.</p>
-        <p class="tool-note">إجاباتك تفضل في متصفحك فقط — لا تُرسل ولا تُخزَّن في أي مكان.</p>
+        <p class="tool-note">إجاباتك بتتحسب في متصفحك. بنبعت نسب القطاعات الأربعة بس، بدون اسم، عشان يتكتب التشخيص، ومش بنخزنها.</p>
       </div>
 
       <!-- الأسئلة -->
@@ -230,6 +237,11 @@
         <div class="res-block">
           <h2>تحليل القطاعات الأربعة</h2>
           <div id="resCats"></div>
+        </div>
+        <div class="ai-block" id="aiBlock">
+          <h2>تشخيص مخصص لإجاباتك</h2>
+          <p id="aiOut" data-state="done"></p>
+          <p class="ai-note">النص ده مبني على نسب القطاعات الأربعة عندك، مش اقتباس من الكتاب.</p>
         </div>
         <div class="tool-actions">
           <a class="btn btn-primary" href="../order/">اطلب نسختك</a>
@@ -358,6 +370,74 @@
     return "#2f6b4f";
   }
 
+
+  /* ---------- تشخيص مخصص: بنك جُمل محلي + ترقية من الـWorker ---------- */
+  var BANK = {"sectors": {"Memory": {"name": "أرشفة الذاكرة", "d": ["تترك الهاتف يحفظ لك الأسماء والأرقام والمواعيد، ثم تجد نفسك تعيد السؤال عنها.", "ذكرياتك القديمة التي لم توثّقها بصور صارت أقل حضورًا من تلك الموجودة في هاتفك.", "حين تقرأ، تعتمد على الصور الجاهزة أكثر من تخيل المشهد بنفسك."], "a": ["احفظ اليوم رقمين أو عنوانًا في ذاكرتك قبل أن تفتح الشاشة، ثم تحقق من صحة حفظك.", "اكتب في ورقة ثلاث تفاصيل من يوم أمس قبل أن تنظر إلى صور هاتفك.", "اقرأ صفحتين اليوم وأغمض عينيك بعد كل مقطع لتتخيل المشهد دون مساعدة صورة."]}, "Identity": {"name": "صناعة الهوية", "d": ["تعدّل ما تنشره بحسب ما تتوقع أن يجلب تفاعلًا أكبر.", "تشعر بقلق عندما تمر لحظة جيدة دون أن تنشرها.", "تجد صعوبة في صياغة رأيك بجملتك دون إكمال تلقائي أو مساعدة من أداة."], "a": ["اكتب اليوم رأيًا واحدًا بجملتك وحدك، وانشره دون تعديل بعد الكتابة.", "اقضِ ساعة في مكان تحبه دون تصوير، واكتب بعدها سطرين عن الإحساس.", "اكتب رسالة كاملة اليوم دون إكمال تلقائي، وراجعها بنفسك قبل الإرسال."]}, "Time": {"name": "سيولة الزمن", "d": ["تنتقل بين المقاطع القصيرة ساعة كاملة ثم تجد أنك لا تتذكر ما شاهدت.", "الصمت عشر دقائق صار صعبًا دون أن تتحقق من شاشة.", "الوقت العادي صار بطيئًا بالمقارنة بما يمر على الشاشة."], "a": ["اضبط مؤقتًا عشر دقائق واجلس دون شاشة، ولاحظ كم مرة تحركت يدك نحو الهاتف.", "أغلق الإشعارات كلها ساعتين متصلتين اليوم، واكتب ما الذي فاتك فعلًا.", "ضع الهاتف في غرفة أخرى نصف ساعة، وابدأ عملًا واحدًا قبل أن تعود إليه."]}, "Isolation": {"name": "العزلة الخوارزمية", "d": ["المحتوى الذي يصلك يشبه ما تعتقده، ويقل فيه ما يخالفك.", "علاقاتك عبر الشاشة صارت أقرب إليك من لقاءاتك المباشرة.", "تتبنى اهتمامات جديدة بعد أن يغرقك المحتوى فيها، لا بعد أن تبحث عنها."], "a": ["اقرأ اليوم مقالًا يخالف رأيًا عندك حتى آخره دون أن ترد عليه.", "اتصل بشخص واحد اليوم بدل أن تعلّق على منشوره.", "ابحث عن موضوع لا تعرفه واقرأ عنه عشر دقائق من مصدر لا تتابعه."]}}, "low": {"text": "نتيجتك منخفضة، ووعيك متماسك في الأغلب: التأثير موجود لكنه لا يقود يومك.", "a": ["حافظ على ما لديك: ساعة واحدة اليوم دون شاشة تكفي.", "اختر عادة تحبها وابقِ عليها بعيدًا عن الهاتف.", "سجّل مرة واحدة اليوم شيئًا لاحظته دون أن تصوره."]}, "close": ["السؤال الذي يتكرر كل يوم: من يخدم من؟", "السيادة ليست حالة تصل إليها مرة واحدة، بل سؤال تعيده كل يوم.", "الخطوة الصغيرة اليوم أهم من القرار الكبير الذي لا يبدأ."]};
+  var AI_ENDPOINT = "https://hashashat-alwai-check.cntxt.workers.dev/diagnose";
+  var AI_TIMEOUT_MS = 12000;
+  var LOW_CUT = 40;
+
+  function hpick(seed, n){
+    var h = 0;
+    for (var i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) | 0;
+    return Math.abs(h) % n;
+  }
+
+  function bankText(r){
+    var rows = Object.keys(BANK.sectors).map(function(k){
+      return {k: k, v: Math.round(r.categoryScores[k] || 0)};
+    }).sort(function(a, b){ return b.v - a.v; });
+    if (!rows.length) return "";
+    var top = rows[0];
+    var second = (rows[1] && rows[1].v >= LOW_CUT) ? rows[1] : null;
+    var day = new Date().toISOString().slice(0, 10);
+    var seed = [day, Math.round(r.score), top.v].join("|");
+    var lines = [];
+
+    if (top.v < LOW_CUT){
+      lines.push(BANK.low.text + " " + BANK.low.a[hpick(seed + "la", BANK.low.a.length)]);
+      lines.push(BANK.close[hpick(seed + "c", BANK.close.length)]);
+      return lines.join("\n");
+    }
+    var s1 = BANK.sectors[top.k];
+    lines.push(s1.name + ": " + s1.d[hpick(seed + "d1", s1.d.length)] + " " + s1.a[hpick(seed + "a1", s1.a.length)]);
+    if (second){
+      var s2 = BANK.sectors[second.k];
+      lines.push(s2.name + ": " + s2.d[hpick(seed + "d2", s2.d.length)] + " " + s2.a[hpick(seed + "a2", s2.a.length)]);
+    }
+    lines.push(BANK.close[hpick(seed + "c", BANK.close.length)]);
+    return lines.join("\n");
+  }
+
+  function aiStart(r){
+    var box = $("aiOut");
+    if (!box) return;
+    box.textContent = bankText(r);           // فوري، من غير شبكة
+
+    var ctrl = new AbortController();
+    var timer = setTimeout(function(){ ctrl.abort(); }, AI_TIMEOUT_MS);
+
+    fetch(AI_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        score: Math.round(r.score),
+        band: band(r.score).label,
+        sectors: r.categoryScores
+      }),
+      signal: ctrl.signal
+    }).then(function(res){
+      if (!res.ok) throw new Error("bad_status");
+      return res.json();
+    }).then(function(j){
+      clearTimeout(timer);
+      var t = ((j && j.text) || "").trim();
+      if (t && t !== box.textContent) box.textContent = t;   // ترقية لو رجع نص مختلف
+    }).catch(function(){
+      clearTimeout(timer);                                    // النص المحلي بيفضل مكانه
+    });
+  }
+
   function renderResult(){
     var r = compute();
     var rounded = Math.round(r.score);
@@ -378,6 +458,8 @@
         '<div class="cat-bar"><div class="cat-fill" style="width:' + p + '%;background:' + catColor(p) + '"></div></div>';
       wrap.appendChild(row);
     });
+
+    aiStart(r);
   }
 
   $("startBtn").addEventListener("click", function(){
