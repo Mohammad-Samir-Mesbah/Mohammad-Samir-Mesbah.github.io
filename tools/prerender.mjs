@@ -814,6 +814,16 @@ ${others
       ${more}`;
 }
 
+
+/* لينك من المقال لقصيدة قريبة منه في المزاج */
+const articlePoemHtml = (a) => {
+  const p = poemBySlug(ARTICLE_POEM[a.slug]);
+  if (!p) return "";
+  return `<p class="a-orig">قصيدة قريبة من المقال: <a href="../poems/${esc(
+    encodeURIComponent(p.slug)
+  )}.html">«${esc(p.title)}»</a></p>`;
+};
+
 function articlePage(a, idx) {
   const day = isoDay(a.date);
   const url = SITE + "articles/" + encodeURIComponent(a.slug) + ".html";
@@ -936,6 +946,7 @@ ${ARTICLE_HEADER}
       ${bodyHtml}
       ${a.kind === "legacy" ? "" : `<p class="article-sign">${esc(NAME)}</p>`}
       <p class="seal"><img src="../assets/img/logo-seal-round-400.webp" alt="ختم محمد سمير مصباح" width="44" height="44" loading="lazy" decoding="async"></p>
+      ${articlePoemHtml(a)}
       ${articlePager(idx)}
     </article>
   </div>
@@ -966,6 +977,277 @@ ${ARTICLE_FOOTER}
 </html>
 `;
 }
+
+
+/* ============================================================
+   اللينكات الداخلية: قصايد قريبة من بعضها بالحالة، ومقال ← قصيدة
+   ============================================================ */
+const RELATED_POEMS = {
+  "faragh": [
+    "nos-hobb",
+    "rubbama",
+    "wahashtini"
+  ],
+  "nos-hobb": [
+    "rubbama",
+    "wahashtini",
+    "lessa-bentensa"
+  ],
+  "rubbama": [
+    "wahashtini",
+    "lessa-bentensa",
+    "kalam-3oyoun"
+  ],
+  "wahashtini": [
+    "lessa-bentensa",
+    "kalam-3oyoun",
+    "el-shok-beyegrah"
+  ],
+  "lessa-bentensa": [
+    "kalam-3oyoun",
+    "el-shok-beyegrah",
+    "akher-domou3"
+  ],
+  "kalam-3oyoun": [
+    "el-shok-beyegrah",
+    "akher-domou3",
+    "ahwa-wel3ba"
+  ],
+  "el-shok-beyegrah": [
+    "akher-domou3",
+    "ahwa-wel3ba",
+    "ezaz"
+  ],
+  "akher-domou3": [
+    "ahwa-wel3ba",
+    "ezaz",
+    "mi3ad-mota2akher"
+  ],
+  "ahwa-wel3ba": [
+    "ezaz",
+    "mi3ad-mota2akher",
+    "nostalgia"
+  ],
+  "ezaz": [
+    "mi3ad-mota2akher",
+    "nostalgia",
+    "faragh"
+  ],
+  "mi3ad-mota2akher": [
+    "nostalgia",
+    "faragh",
+    "nos-hobb"
+  ],
+  "nostalgia": [
+    "faragh",
+    "nos-hobb",
+    "rubbama"
+  ],
+  "mahaddesh-ma3aya": [
+    "3an-el-ghorba",
+    "bawa2i-hayah",
+    "toub-baht"
+  ],
+  "3an-el-ghorba": [
+    "bawa2i-hayah",
+    "toub-baht",
+    "helm-ba3d-el-mout"
+  ],
+  "bawa2i-hayah": [
+    "toub-baht",
+    "helm-ba3d-el-mout",
+    "sisyf"
+  ],
+  "toub-baht": [
+    "helm-ba3d-el-mout",
+    "sisyf",
+    "mohawalat-lel-hayah"
+  ],
+  "helm-ba3d-el-mout": [
+    "sisyf",
+    "mohawalat-lel-hayah",
+    "men-asbab-el-boka"
+  ],
+  "sisyf": [
+    "mohawalat-lel-hayah",
+    "men-asbab-el-boka",
+    "hayah-bet2af"
+  ],
+  "mohawalat-lel-hayah": [
+    "men-asbab-el-boka",
+    "hayah-bet2af",
+    "el-donia"
+  ],
+  "men-asbab-el-boka": [
+    "hayah-bet2af",
+    "el-donia",
+    "mahaddesh-ma3aya"
+  ],
+  "hayah-bet2af": [
+    "el-donia",
+    "mahaddesh-ma3aya",
+    "3an-el-ghorba"
+  ],
+  "el-donia": [
+    "mahaddesh-ma3aya",
+    "3an-el-ghorba",
+    "bawa2i-hayah"
+  ],
+  "share3": [
+    "fel-share3",
+    "za22a",
+    "carbon"
+  ],
+  "fel-share3": [
+    "za22a",
+    "carbon",
+    "el-3adouda"
+  ],
+  "za22a": [
+    "carbon",
+    "el-3adouda",
+    "el-dars-ebtada"
+  ],
+  "carbon": [
+    "el-3adouda",
+    "el-dars-ebtada",
+    "setta-kilo"
+  ],
+  "el-3adouda": [
+    "el-dars-ebtada",
+    "setta-kilo",
+    "heyya-heyya"
+  ],
+  "el-dars-ebtada": [
+    "setta-kilo",
+    "heyya-heyya",
+    "wa2e3"
+  ],
+  "setta-kilo": [
+    "heyya-heyya",
+    "wa2e3",
+    "egaba"
+  ],
+  "heyya-heyya": [
+    "wa2e3",
+    "egaba",
+    "share3"
+  ],
+  "wa2e3": [
+    "egaba",
+    "share3",
+    "fel-share3"
+  ],
+  "egaba": [
+    "share3",
+    "fel-share3",
+    "za22a"
+  ],
+  "ana-allazi": [
+    "bel2eisty",
+    "sheikhokha",
+    "wedn-otta"
+  ],
+  "bel2eisty": [
+    "sheikhokha",
+    "wedn-otta",
+    "shozozefrinia"
+  ],
+  "sheikhokha": [
+    "wedn-otta",
+    "shozozefrinia",
+    "balalin"
+  ],
+  "wedn-otta": [
+    "shozozefrinia",
+    "balalin",
+    "3oshsha2-el-lashei2"
+  ],
+  "shozozefrinia": [
+    "balalin",
+    "3oshsha2-el-lashei2",
+    "el-wahy"
+  ],
+  "balalin": [
+    "3oshsha2-el-lashei2",
+    "el-wahy",
+    "asl-el-anwa3"
+  ],
+  "3oshsha2-el-lashei2": [
+    "el-wahy",
+    "asl-el-anwa3",
+    "fatafit"
+  ],
+  "el-wahy": [
+    "asl-el-anwa3",
+    "fatafit",
+    "el-forsa-bettetweled"
+  ],
+  "asl-el-anwa3": [
+    "fatafit",
+    "el-forsa-bettetweled",
+    "ana-allazi"
+  ],
+  "fatafit": [
+    "el-forsa-bettetweled",
+    "ana-allazi",
+    "bel2eisty"
+  ],
+  "el-forsa-bettetweled": [
+    "ana-allazi",
+    "bel2eisty",
+    "sheikhokha"
+  ]
+};
+
+const ARTICLE_POEM = {
+  "cesare-pavese": "helm-ba3d-el-mout",
+  "botzati-pop-art": "shozozefrinia",
+  "nelson-algren": "share3",
+  "animal-farm": "el-dars-ebtada",
+  "golden-ass": "asl-el-anwa3",
+  "jonathan-livingston": "sisyf",
+  "kids-books-1-sadeeqi-allah": "el-wahy",
+  "kids-books-2-little-prince": "wahashtini",
+  "kids-books-3-not-all-dreams": "balalin",
+  "kids-books-4-mickey": "nostalgia",
+  "kids-books-5-aghani": "fatafit",
+  "salat-khasa": "mahaddesh-ma3aya"
+};
+
+/* المقالات المرتبطة بكل قصيدة (عكس الخريطة) */
+const poemArticles = (slug) =>
+  Object.keys(ARTICLE_POEM).filter((k) => ARTICLE_POEM[k] === slug);
+
+const poemBySlug = (slug) => poems.filter((p) => p.slug === slug)[0] || null;
+
+/* بلوك «قصايد قريبة» في صفحة القصيدة */
+const relatedPoemsHtml = (p) => {
+  const list = (RELATED_POEMS[p.slug] || []).map(poemBySlug).filter(Boolean);
+  const arts = poemArticles(p.slug).map((slug) => allArticles.filter((a) => a.slug === slug)[0]).filter(Boolean);
+  if (!list.length && !arts.length) return "";
+  const items = list
+    .map(
+      (x) =>
+        `          <li><a href="${esc(encodeURIComponent(x.slug))}.html">${esc(x.title)}</a>${
+          x.date ? `<span class="r-date">${esc(x.date)}</span>` : ""
+        }</li>`
+    )
+    .join("\n");
+  const artHtml = arts.length
+    ? `<p class="a-orig">مقال قريب: ${arts
+        .map((a) => `<a href="../articles/${esc(encodeURIComponent(a.slug))}.html">${esc(a.title)}</a>`)
+        .join(" · ")}</p>`
+    : "";
+  return `      <section class="a-more">
+        <h2>قصايد قريبة</h2>
+        <ul>
+${items}
+        </ul>
+        ${artHtml}
+      </section>
+`;
+};
 
 /* ----------------------------------------- صفحات القصائد الثابتة */
 /* وصف نظيف لصفحة القصيدة بدل أول حروف من النص (اللي فيه _ و=) */
@@ -1196,7 +1478,7 @@ ${poemShareHtml(p, url)}
         ${nextHtml}
         ${prevHtml}
       </nav>
-      <section class="a-more">
+${relatedPoemsHtml(p)}      <section class="a-more">
         <h2>قصائد تانية</h2>
         <ul>
 ${others
