@@ -248,7 +248,7 @@
           <div class="bank-details" dir="ltr" lang="en">
             <div class="bank-row"><span class="bank-label">Beneficiary Name:</span><code class="bank-value">Mohamed Samir Mesbah Abd Ellatif</code><button type="button" class="copy-bank-value" aria-label="نسخ اسم المستفيد">نسخ</button></div>
             <div class="bank-row"><span class="bank-label">Bank Name:</span><code class="bank-value">Arab African International Bank</code><button type="button" class="copy-bank-value" aria-label="نسخ اسم البنك">نسخ</button></div>
-            <div class="bank-row"><span class="bank-label">IBAN:</span><code class="bank-value">EG24 0057 0006 0111 7325 9100 1010 1</code><button type="button" class="copy-bank-value" aria-label="نسخ الآيبان">نسخ</button></div>
+            <div class="bank-row"><span class="bank-label">IBAN:</span><code class="bank-value" data-copy-value="EG240057000601117325910010101">EG24 0057 0006 0111 7325 9100 10101</code><button type="button" class="copy-bank-value" aria-label="نسخ الآيبان">نسخ</button></div>
           </div>
           <p class="pay-note">ابعت رقم الطلب مع التحويل.</p>
         </div>
@@ -348,7 +348,7 @@
             <div class="bank-details" dir="ltr" lang="en">
               <div class="bank-row"><span class="bank-label">Beneficiary Name:</span><code class="bank-value">Mohamed Samir Mesbah Abd Ellatif</code><button type="button" class="copy-bank-value" aria-label="نسخ اسم المستفيد">نسخ</button></div>
               <div class="bank-row"><span class="bank-label">Bank Name:</span><code class="bank-value">Arab African International Bank</code><button type="button" class="copy-bank-value" aria-label="نسخ اسم البنك">نسخ</button></div>
-              <div class="bank-row"><span class="bank-label">IBAN:</span><code class="bank-value">EG24 0057 0006 0111 7325 9100 1010 1</code><button type="button" class="copy-bank-value" aria-label="نسخ الآيبان">نسخ</button></div>
+              <div class="bank-row"><span class="bank-label">IBAN:</span><code class="bank-value" data-copy-value="EG240057000601117325910010101">EG24 0057 0006 0111 7325 9100 10101</code><button type="button" class="copy-bank-value" aria-label="نسخ الآيبان">نسخ</button></div>
             </div>
             <p class="pay-note">ابعت رقم الطلب مع التحويل.</p>
           </div>
@@ -635,7 +635,8 @@
 
   document.querySelectorAll(".copy-bank-value").forEach(function(btn){
     btn.addEventListener("click", function(){
-      var value = btn.parentElement.querySelector(".bank-value").textContent.trim();
+      var valueEl = btn.parentElement.querySelector(".bank-value");
+      var value = valueEl.getAttribute("data-copy-value") || valueEl.textContent.trim();
       var original = btn.textContent;
       var done = function(){
         btn.textContent = "تم النسخ";
