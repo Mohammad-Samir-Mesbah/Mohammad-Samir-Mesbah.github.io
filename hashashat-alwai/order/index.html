@@ -126,6 +126,13 @@
   .pay .num button:hover{border-color:var(--terra);color:var(--terra-deep)}
   .pay .num button.is-done{border-color:#2f6b4f;color:#2f6b4f}
   .pay-note{font-size:.85rem;color:var(--muted);margin:0}
+  .bank-details{direction:ltr;text-align:left;display:grid;gap:.55rem;margin:.7rem 0 1rem}
+  .bank-row{display:grid;grid-template-columns:minmax(10rem,auto) minmax(0,1fr) auto;align-items:center;gap:.6rem;background:var(--sand-100);border:1px dashed var(--line-strong);border-radius:2px;padding:.7rem .9rem}
+  .bank-label{font-size:.82rem;color:var(--muted);font-weight:700}
+  .bank-value{min-width:0;direction:ltr;text-align:left;overflow-wrap:anywhere;word-break:break-word;font-family:"IBM Plex Mono","Courier New",monospace;font-size:.95rem;font-weight:700;letter-spacing:.02em;color:var(--ink)}
+  .bank-row button{font-family:inherit;font-size:.8rem;font-weight:600;padding:.35rem .8rem;border:1px solid var(--line-strong);background:#fff;border-radius:2px;cursor:pointer;color:var(--ink-soft)}
+  .bank-row button:hover{border-color:var(--terra);color:var(--terra-deep)}
+  .bank-row button.is-done{border-color:#2f6b4f;color:#2f6b4f}
 
   .policy{border:1px solid var(--line);background:var(--sand-50);border-radius:var(--radius);padding:1rem 1.1rem}
   .policy h3{margin:0 0 .5rem;font-size:1rem}
@@ -135,6 +142,8 @@
 
   @media (max-width:640px){
     .oform{grid-template-columns:1fr}
+    .bank-row{grid-template-columns:minmax(0,1fr) auto}
+    .bank-label{grid-column:1 / -1}
     .submit-row{flex-direction:column-reverse;align-items:stretch;gap:.7rem}
     .submit-row .btn{width:100%}
     .osummary{grid-template-columns:1fr;gap:.2rem 0}
@@ -233,7 +242,22 @@
           <p class="privacy">النسخة الورقية بتتشحن لكل المحافظات، ومصاريف الشحن بتتحدد حسب المحافظة وبتتأكد معاك قبل الإرسال.</p>
         </div>
 
+        <div class="pay" id="intlPayPreview" hidden>
+          <h3>بيانات التحويل من خارج مصر / الخليج</h3>
+          <p>بعد ما تبعت الطلب، استخدم بيانات التحويل التالية:</p>
+          <div class="bank-details" dir="ltr" lang="en">
+            <div class="bank-row"><span class="bank-label">Beneficiary Name:</span><code class="bank-value">Mohamed Samir Mesbah Abd Ellatif</code><button type="button" class="copy-bank-value" aria-label="نسخ اسم المستفيد">نسخ</button></div>
+            <div class="bank-row"><span class="bank-label">Bank Name:</span><code class="bank-value">Arab African International Bank</code><button type="button" class="copy-bank-value" aria-label="نسخ اسم البنك">نسخ</button></div>
+            <div class="bank-row"><span class="bank-label">IBAN:</span><code class="bank-value">EG24 0057 0006 0111 7325 9100 1010 1</code><button type="button" class="copy-bank-value" aria-label="نسخ الآيبان">نسخ</button></div>
+          </div>
+          <p class="pay-note">ابعت رقم الطلب مع التحويل.</p>
+        </div>
+
         <form class="block" id="orderForm" novalidate>
+          <div aria-hidden="true" style="display:none">
+            <label for="fWebsite">Website</label>
+            <input type="text" id="fWebsite" name="company_website" tabindex="-1" autocomplete="off">
+          </div>
           <h2><span class="n">٢</span> بياناتك</h2>
 
           <div class="oform">
@@ -320,7 +344,13 @@
 
           <div class="pay" id="intlPayBlock" hidden>
             <h3>الدفع من خارج مصر / الخليج</h3>
-            <p>الدفع الدولي بالبطاقة أو التحويل البنكي. ابعت رقم الطلب على إيميل محمد أو واتساب، وهو يبعتلك رابط الدفع أو بيانات التحويل البنكي المناسبة.</p>
+            <p>استخدم بيانات التحويل التالية بعد تسجيل الطلب:</p>
+            <div class="bank-details" dir="ltr" lang="en">
+              <div class="bank-row"><span class="bank-label">Beneficiary Name:</span><code class="bank-value">Mohamed Samir Mesbah Abd Ellatif</code><button type="button" class="copy-bank-value" aria-label="نسخ اسم المستفيد">نسخ</button></div>
+              <div class="bank-row"><span class="bank-label">Bank Name:</span><code class="bank-value">Arab African International Bank</code><button type="button" class="copy-bank-value" aria-label="نسخ اسم البنك">نسخ</button></div>
+              <div class="bank-row"><span class="bank-label">IBAN:</span><code class="bank-value">EG24 0057 0006 0111 7325 9100 1010 1</code><button type="button" class="copy-bank-value" aria-label="نسخ الآيبان">نسخ</button></div>
+            </div>
+            <p class="pay-note">ابعت رقم الطلب مع التحويل.</p>
           </div>
 
           <p class="pay-note">مهم: الطلب بيتبعت على إيميل محمد، وهو بيأكد الدفع ويبعت الملف بنفسه. مفيش أي تحميل تلقائي.</p>
@@ -401,6 +431,7 @@
       btn.setAttribute("aria-pressed", btn.getAttribute("data-pkg") === state.pkg ? "true" : "false");
     });
     $("totalLine").innerHTML = "الإجمالي: <b>" + money() + "</b>";
+    $("intlPayPreview").hidden = state.region !== "intl";
   }
 
   function paintShipping(){
@@ -532,6 +563,7 @@
 
   $("orderForm").addEventListener("submit", function(ev){
     ev.preventDefault();
+    if ($("fWebsite").value.trim()) return;
     alertBox.classList.remove("is-on");
     if (!validate()){
       var firstBad = document.querySelector(".has-error");
@@ -599,6 +631,34 @@
       var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
       try { document.execCommand("copy"); done(); } catch(e){}
     }
+  });
+
+  document.querySelectorAll(".copy-bank-value").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var value = btn.parentElement.querySelector(".bank-value").textContent.trim();
+      var original = btn.textContent;
+      var done = function(){
+        btn.textContent = "تم النسخ";
+        btn.classList.add("is-done");
+        window.setTimeout(function(){ btn.textContent = original; btn.classList.remove("is-done"); }, 2200);
+      };
+      var fallback = function(){
+        var field = document.createElement("textarea");
+        field.value = value;
+        field.setAttribute("readonly", "");
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.appendChild(field);
+        field.select();
+        try { if (document.execCommand("copy")) done(); } catch(e){}
+        document.body.removeChild(field);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(value).then(done, fallback);
+      } else {
+        fallback();
+      }
+    });
   });
 
   $("newOrder").addEventListener("click", function(){
