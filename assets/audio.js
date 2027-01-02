@@ -29,6 +29,10 @@ window.SITE_AUDIO = {
   "el-donia": {
     "url": "https://soundcloud.com/mohamed-samir-7/pwotcjmug6ul",
     "track": "الدنيا"
+  },
+  "allah-yesamhak-ya-damir": {
+    "url": "https://soundcloud.com/mohamed-samir-7/y4svawlqcexu",
+    "track": "الله يسامحك يا ضمير _ محمد سمير مصباح"
   }
 };
 
@@ -39,7 +43,6 @@ window.SITE_AUDIO = {
 window.SITE_AUDIO_EXTRA = [
   { "title": "جريمة دنيا", "url": "https://soundcloud.com/mohamed-samir-7/s0ucvhel9qwl" },
   { "title": "دوكة", "url": "https://soundcloud.com/mohamed-samir-7/jjczienmwsrd" },
-  { "title": "الله يسامحك يا ضمير", "url": "https://soundcloud.com/mohamed-samir-7/y4svawlqcexu" },
   { "title": "زي الدراويش", "url": "https://soundcloud.com/mohamed-samir-7/1ttun4z4mnmo" },
   { "title": "طيارة العمر الغاب", "url": "https://soundcloud.com/mohamed-samir-7/22pzm1lyhdo1" },
   { "title": "أنا", "url": "https://soundcloud.com/mohamed-samir-7/e9g9laidbys3" }

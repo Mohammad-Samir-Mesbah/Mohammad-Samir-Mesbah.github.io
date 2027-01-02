@@ -1724,10 +1724,11 @@ const ROOT_FOOTER = ARTICLE_FOOTER.replace(/\.\.\/assets\//g, "assets/");
 
 function audioPage() {
   const url = SITE + "audio.html";
-  const pageTitle = "اسمع بصوتي — ١٢ قصيدة بصوت محمد سمير مصباح";
-  const desc =
-    "١٢ تسجيلًا بصوت محمد سمير مصباح من قصايده العامية، ستة منها بنصوصها الكاملة على الموقع.";
   const items = [...audioLinked, ...audioExtra];
+  const pageTitle = `اسمع بصوتي — ${toArabicDigits(items.length)} قصيدة بصوت ${NAME}`;
+  const desc = `${toArabicDigits(items.length)} تسجيلًا بصوت ${NAME} من قصايده العامية، ${toArabicDigits(
+    audioLinked.length
+  )} منها بنصوصها الكاملة على الموقع.`;
   const cards = items
     .map((it) =>
       audioCardHtml(it, it.slug ? "poems/" + encodeURIComponent(it.slug) + ".html" : "")
@@ -1825,7 +1826,7 @@ ${AUDIO_HEADER}
       <div>
         <p class="eyebrow">صوت</p>
         <h1 class="section-title">اسمع بصوتي</h1>
-        <p class="audio-lead">تسجيلاتي بصوتي على ساوندكلاود. الستة الأولى قصائد ليها نص على الموقع، والستة اللي بعدها مالهاش نص مكتوب هنا.</p>
+        <p class="audio-lead">تسجيلاتي بصوتي على ساوندكلاود. اللي ليها نص على الموقع الأول، وبعدها تسجيلات لقصايد مالهاش نص مكتوب هنا.</p>
       </div>
       <a class="audio-all" href="poems.html">كل القصائد <span aria-hidden="true">←</span></a>
     </header>
