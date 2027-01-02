@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://mohammad-samir-mesbah.github.io/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -17,37 +17,37 @@
   </url>
   <url>
     <loc>https://mohammad-samir-mesbah.github.io/hashashat-alwai/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://mohammad-samir-mesbah.github.io/hashashat-alwai/order/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mohammad-samir-mesbah.github.io/hashashat-alwai/check/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://mohammad-samir-mesbah.github.io/poems.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mohammad-samir-mesbah.github.io/articles.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://mohammad-samir-mesbah.github.io/audio.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -124,6 +124,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://mohammad-samir-mesbah.github.io/poems/el-hozn.html</loc>
+    <lastmod>2016-09-18</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohammad-samir-mesbah.github.io/poems/allah-yesamhak-ya-damir.html</loc>
+    <lastmod>2015-10-02</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://mohammad-samir-mesbah.github.io/poems/share3.html</loc>
     <lastmod>2012-11-15</lastmod>
     <changefreq>yearly</changefreq>
@@ -161,13 +173,13 @@
   </url>
   <url>
     <loc>https://mohammad-samir-mesbah.github.io/poems/mahaddesh-ma3aya.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://mohammad-samir-mesbah.github.io/poems/carbon.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -191,7 +203,7 @@
   </url>
   <url>
     <loc>https://mohammad-samir-mesbah.github.io/poems/balalin.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -263,13 +275,13 @@
   </url>
   <url>
     <loc>https://mohammad-samir-mesbah.github.io/poems/shozozefrinia.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://mohammad-samir-mesbah.github.io/poems/kalam-3oyoun.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -353,37 +365,37 @@
   </url>
   <url>
     <loc>https://mohammad-samir-mesbah.github.io/poems/ana-allazi.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://mohammad-samir-mesbah.github.io/poems/el-3adouda.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://mohammad-samir-mesbah.github.io/poems/el-wahy.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://mohammad-samir-mesbah.github.io/poems/bel2eisty.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://mohammad-samir-mesbah.github.io/poems/3oshsha2-el-lashei2.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://mohammad-samir-mesbah.github.io/feed.xml</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
   </url>

@@ -458,6 +458,14 @@ const NAME = meta.name || "محمد سمير مصباح";
    مفتاحها slug الصفحة. لو مفيش مدخل، الكود بيرجع للوصف الافتراضي.
    ============================================================ */
 const SEO_META = {
+  "el-hozn": {
+    "title": "«الحزن» — قصيدة عامية لمحمد سمير مصباح",
+    "desc": "الحزن في القصيدة مجرم بيدبح الحُب قصادك، وبيخبّي نفسه في الدموع ويقنعك إنه تراب طرف عينك، لحد ما تقرر تقتله بالشمس."
+  },
+  "allah-yesamhak-ya-damir": {
+    "title": "«الله يسامحك يا ضمير» — قصيدة عامية لمحمد سمير مصباح",
+    "desc": "القصيدة عقد بين الشاعر وضميره: شرط جزائي كبير، وناس خلاص نسيوك، وسؤال مش لاقي إجابة: لسه معاك ليه؟"
+  },
   "faragh": {
     "title": "«فراغ» — قصيدة عامية لمحمد سمير مصباح",
     "desc": "راجل بيكتشف إنه بقى مجرد فراغ في حياة واحدة قررت ترتبط بغيره. قصيدة عن الحب من طرف واحد، من ديوان «من أسباب البكا». النص كامل واسمعها بصوته."
@@ -1338,6 +1346,7 @@ const POEM_STYLE = `  .poem-page{padding-block:48px 80px}
   .poem-page .p-date{color:var(--muted);font-size:.95rem;margin:0 0 28px}
   .poem-text{white-space:pre-line;line-height:2.1;font-size:1.08rem;color:var(--ink-soft);max-width:38rem}
   .poem-sign{max-width:38rem;margin:34px 0 0;padding-top:18px;border-top:1px solid var(--line);font-weight:700;color:var(--ink)}
+  .poem-note{max-width:38rem;margin:16px 0 0;font-size:.85rem;line-height:1.9;color:var(--muted);white-space:pre-line}
   .a-nav{max-width:38rem;margin:40px 0 0;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;font-size:.98rem}
   .a-nav a{color:var(--terra);text-decoration:none}
   .a-nav .lbl{display:block;color:var(--muted);font-size:.8rem;margin-bottom:2px}
@@ -1375,6 +1384,12 @@ const poemAudioHtml = (p) => {
 `;
 };
 
+/* هامش تحت القصيدة (زي ما الشاعر كتبه: ملاحظة أو توقيع وتاريخ) */
+const poemNoteHtml = (p) =>
+  p.footnote
+    ? `      <div class="poem-note">${esc(p.footnote)}</div>\n`
+    : "";
+
 /* أزرار المشاركة: روابط مباشرة من غير أي سكربتات تتبع */
 const poemShareHtml = (p, url) => {
   const text = `قصيدة «${p.title}» — ${NAME}`;
@@ -1409,7 +1424,7 @@ function poemPage(p, i) {
     mainEntityOfPage: url,
     author: { "@type": "Person", name: NAME, url: SITE },
     copyrightHolder: { "@type": "Person", name: NAME, url: SITE },
-    text: String(p.body || "")
+    text: String(p.body || "") + (p.footnote ? "\n\n" + String(p.footnote) : "")
   };
   if (day) ld.datePublished = day;
   ld.description = desc;
@@ -1496,7 +1511,7 @@ ${POEM_HEADER}
 ${poemAudioHtml(p)}      <div class="poem-text">${esc(p.body)}</div>
       <p class="poem-sign">${esc(NAME)}</p>
       <p class="seal"><img src="../assets/img/logo-seal-round-400.webp" alt="ختم محمد سمير مصباح" width="44" height="44" loading="lazy" decoding="async"></p>
-${poemShareHtml(p, url)}
+${poemNoteHtml(p)}${poemShareHtml(p, url)}
       <nav class="a-nav" aria-label="تنقل بين القصائد">
         ${nextHtml}
         ${prevHtml}
@@ -1685,8 +1700,8 @@ let poemsHtmlFile = readFileSync(resolve(ROOT, "poems.html"), "utf8");
       open +
       collectionLd({
         url: SITE + "poems.html",
-        name: "قصائد عامية لمحمد سمير مصباح — ٤٣ قصيدة",
-        desc: "٤٣ قصيدة عامية لمحمد سمير مصباح من ديوان «من أسباب البكا»: النصوص كاملة، وست قصايد منها مسموعة بصوته.",
+        name: "قصائد عامية لمحمد سمير مصباح — ٤٥ قصيدة",
+        desc: "٤٥ قصيدة عامية لمحمد سمير مصباح: النصوص كاملة، وست قصايد منها مسموعة بصوته.",
         crumbName: "قصائد",
         about: { "@type": "Book", name: "من أسباب البكا", inLanguage: "ar", author: { "@type": "Person", name: NAME, url: SITE } },
         items: poems.map((p) => ({
